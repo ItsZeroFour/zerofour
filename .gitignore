@@ -55,6 +55,7 @@ skills-lock.json
 /photos/
 *.pdf
 !/public/certificates/*.pdf
+!/public/portfolio/*.pdf
 
 # scratch
 /.work/

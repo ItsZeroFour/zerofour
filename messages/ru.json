@@ -55,7 +55,8 @@
     "archive": "Все проекты",
     "selected": "Избранные проекты",
     "inspect": "Разобрать проект",
-    "mapLabel": "Выбрать проект"
+    "mapLabel": "Выбрать проект",
+    "downloadPortfolio": "Скачать инженерное портфолио · PDF"
   },
   "approach": {
     "index": "02",

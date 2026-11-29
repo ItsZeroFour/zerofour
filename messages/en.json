@@ -55,7 +55,8 @@
     "archive": "All projects",
     "selected": "Selected projects",
     "inspect": "Explore the project",
-    "mapLabel": "Choose a project"
+    "mapLabel": "Choose a project",
+    "downloadPortfolio": "Download engineering portfolio · PDF"
   },
   "approach": {
     "index": "02",
