@@ -107,7 +107,11 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
         <div className={styles.story}>
           <div className={styles.activeMeta}><span>{active.client}</span>{active.nda ? <span>NDA</span> : active.year ? <span>{active.year}</span> : null}</div>
           <h3 id={`${id}-title`} key={active.id} aria-live="polite">{active.title}</h3>
-          <p>{active.summary}</p>
+          <dl className={styles.evidence}>
+            <div><dt>{t('task')}</dt><dd>{active.summary}</dd></div>
+            {active.highlights?.[0]?.text ? <div><dt>{t('myPart')}</dt><dd>{active.highlights[0].text}</dd></div> : null}
+            {active.metrics?.[0] ? <div><dt>{t('result')}</dt><dd>{active.metrics[0].value} · {active.metrics[0].label}</dd></div> : null}
+          </dl>
           <Link href={`/work/${active.slug}`} className={styles.readCase}>{t('read')}<span aria-hidden="true">↗</span></Link>
         </div>
       </div>

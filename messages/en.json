@@ -14,7 +14,7 @@
     "underTitle": "Inside the interface",
     "underText": "See how the projects look and work, and the decisions behind their interfaces.",
     "scrollHint": "Explore the projects",
-    "leadDefault": "I build interfaces with React and Next.js. I especially enjoy complex problems. I’ve worked on projects used by tens and hundreds of thousands of people."
+    "leadDefault": "I build React and Next.js interfaces, from document scanning to mini-games for 100,000 users. I handle complex flows and integrations."
   },
   "palette": {
     "skills": "Verified skills",
@@ -40,7 +40,7 @@
     "index": "01",
     "label": "Work",
     "title": "Work",
-    "intro": "{count} projects I worked on with a team. Each case shows what I was responsible for and how I approached it.",
+    "intro": "{count} projects: the product task, my contribution, and an outcome I can substantiate.",
     "client": "Client",
     "role": "Role",
     "years": "Years",
@@ -83,9 +83,7 @@
     "intro": "I’m a frontend developer based in Moscow. I worked at New Narrative from July 2022 to October 2026.",
     "body": "I was one of two frontend developers at the studio. I helped the team choose technologies and design the architecture. When needed, I also worked on Node.js backends and deployed projects to VPS servers.",
     "focusLabel": "What interests me",
-    "focusText": "I like digging into problems that do not have an obvious solution yet.",
-    "reachLabel": "Education",
-    "reachText": "Kazan Federal University. Bachelor’s degree in Computer Science and Computer Engineering.",
+    "focusText": "I enjoy work where the interface meets an integration: browser cameras, in-app sign-in, and live data.",
     "teamLabel": "Working with the team",
     "teamText": "I worked through layouts and user flows with designers, and agreed API contracts with backend developers.",
     "resume": "View résumé",
@@ -127,6 +125,9 @@
     "changeFrame": "Another frame"
   },
   "gallery": {
+    "task": "The task",
+    "myPart": "My work",
+    "result": "Project fact",
     "choose": "Choose a project",
     "list": "All published projects",
     "preview": "Preview of {title}",
@@ -174,7 +175,7 @@
     },
     "backend": {
       "question": "You are a frontend developer, but you also write backend code. How deep does that go?",
-      "answer": "I build server-side features for my own tasks and integrations using Node.js, Express, MongoDB, JWT, and Strapi. I have built an API for passport scanning, a ComfyUI integration, giveaway eligibility checks through the VK API, and data aggregation and delivery through ActiveMQ. I am not a dedicated backend engineer, but I can handle integrations independently without blocking the team."
+      "answer": "I built an API for passport scanning, giveaway checks through the VK API, and data delivery through ActiveMQ. I wrote the Node.js backend for those tasks."
     },
     "tooling": {
       "question": "Do you work with Webpack and Babel?",
@@ -198,7 +199,7 @@
     },
     "jobSearch": {
       "question": "Why are you looking for a new role?",
-      "answer": "The company I worked for has closed. I am now looking for a permanent role on a team where I can apply my experience and continue growing professionally."
+      "answer": "The studio I worked for has closed. I am looking for a permanent role on a product team."
     }
   },
   "recommendations": {

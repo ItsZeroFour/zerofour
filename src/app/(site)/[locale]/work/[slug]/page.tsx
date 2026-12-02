@@ -52,12 +52,12 @@ export default async function ProjectPage({ params }: Props) {
           </dl>
         </header>
         <ProjectLens project={p} number={index + 1} engineering={projectEngineering[p.slug]?.[locale === 'en' ? 'en' : 'ru']} />
-        {p.metrics?.length ? <dl className={styles.metrics} aria-label={w('results')}>{p.metrics.map((metric, i) => <div key={metric.id ?? i}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl> : null}
+        {story.length ? <section className={styles.story} aria-label={t('inside')}>{story.map((row) => <div key={row.label}><h2>{row.label}</h2><p>{row.text}</p></div>)}</section> : null}
         <section className={styles.contribution} aria-labelledby="contribution-title">
           <h2 id="contribution-title">{t('contribution')}</h2>
           <ol>{(p.highlights ?? []).map((row, i) => <li key={row.id ?? i}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><p>{row.text}</p></li>)}</ol>
         </section>
-        {story.length ? <section className={styles.story} aria-label={t('inside')}>{story.map((row) => <div key={row.label}><h2>{row.label}</h2><p>{row.text}</p></div>)}</section> : null}
+        {p.metrics?.length ? <dl className={styles.metrics} aria-label={w('results')}>{p.metrics.map((metric, i) => <div key={metric.id ?? i}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl> : null}
         {gallery.length ? <section className={styles.gallery} aria-labelledby="gallery-title"><h2 id="gallery-title">{t('gallery')}</h2>{gallery.map((row, i) => <figure key={row.id ?? i}><Image src={row.media.sizes?.wide?.url || row.media.url!} width={row.media.sizes?.wide?.width ?? row.media.width ?? 1600} height={row.media.sizes?.wide?.height ?? row.media.height ?? 1000} alt={row.media.alt ?? ''} sizes="(min-width: 80rem) 90vw, 100vw" />{row.caption ? <figcaption>{row.caption}</figcaption> : null}</figure>)}</section> : null}
         {!p.nda && (p.liveUrl || p.repoUrl) ? <div className={styles.external}>{p.liveUrl ? <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">{w('live')} ↗</a> : null}{p.repoUrl ? <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">{w('repo')} ↗</a> : null}</div> : null}
         {next ? <Link href={`/work/${next.slug}`} className={styles.next}><span>{t('next')}</span><strong>{next.title}</strong><span aria-hidden="true">↗</span></Link> : <Link href="/#work" className={styles.back}>{t('all')} ↗</Link>}

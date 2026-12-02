@@ -32,7 +32,10 @@
 .story { display: grid; gap: var(--space-s); padding-top: var(--space-m); }
 .activeMeta { display: flex; justify-content: space-between; gap: var(--space-s); color: var(--color-stage-mute); font: var(--step--2)/var(--leading-mono) var(--font-mono); }
 .story h3 { max-width: var(--measure); font: 500 var(--step-3)/var(--leading-tight) var(--font-display); font-variation-settings: 'wdth' var(--display-wdth-name); letter-spacing: var(--tracking-display); overflow-wrap: anywhere; animation: appear var(--dur-base) var(--ease-out) both; }
-.story > p { max-width: var(--measure-text); color: var(--color-stage-mute); font-size: var(--step--1); }
+.evidence { display: grid; gap: var(--space-s); }
+.evidence div { display: grid; gap: var(--space-3xs); border-top: var(--line-stage); padding-top: var(--space-xs); }
+.evidence dt { color: var(--color-signal); font: var(--step--2)/var(--leading-mono) var(--font-mono); }
+.evidence dd { display: -webkit-box; max-width: var(--measure-text); overflow: hidden; color: var(--color-stage-text); font-size: var(--step--1); line-height: var(--leading-text); overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 .readCase { justify-self: start; display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); min-height: var(--tap-min); margin-top: var(--space-xs); border-bottom: var(--line-stage); font-size: var(--step--1); }
 .readCase > span { color: var(--color-signal); }
 .readCase:hover { color: var(--color-signal); }
@@ -68,6 +71,6 @@
   .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-l); }
   .activeMeta { grid-column: 1 / -1; }
   .story h3 { grid-column: 1; grid-row: 2 / 4; }
-  .story > p, .readCase { grid-column: 2; }
+  .evidence, .readCase { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .story h3 { animation: none; } }
