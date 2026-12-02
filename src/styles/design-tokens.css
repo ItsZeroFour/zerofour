@@ -39,6 +39,7 @@
   --portrait-name-tracking: -.045em;
   --size-portrait-role: clamp(.875rem, 1.3vw, 1.125rem);
   --portrait-screen-min: 43rem;
+  --portrait-photo-row-min: 16rem;
   --portrait-crop: 50% 0%;
   --portrait-fade-start: 76%;
 

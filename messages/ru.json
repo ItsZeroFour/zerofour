@@ -31,7 +31,7 @@
     "copyEmail": "Скопировать email",
     "copied": "Email скопирован",
     "lang": "Switch to English",
-    "hint": "↑↓ выбрать · ↵ открыть · esc закрыть",
+    "hint": "Вверх/вниз — выбрать · Enter — открыть · Esc — закрыть",
     "approach": "Обо мне",
     "about": "Обо мне",
     "contacts": "Контакты"
@@ -121,7 +121,7 @@
     "resumeShort": "Резюме",
     "resume": "Скачать резюме",
     "portfolio": "Даниил Андреев · Портфолио",
-    "scroll": "Работы ниже ↓",
+    "scroll": "Работы ниже",
     "changeFrame": "Другой кадр"
   },
   "gallery": {

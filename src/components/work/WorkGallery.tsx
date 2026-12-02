@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { asImageMedia, type Project } from '@/lib/content-types';
 import type { Dossier, DossierContent } from './project-dossier';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import styles from './WorkGallery.module.css';
 
 export function WorkGallery({ projects }: { projects: Project[] }) {
@@ -84,7 +85,7 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
               <span className={styles.rowCopy}><span className={styles.rowTitle}>{project.title}</span><span className={styles.rowRole}>{project.role || project.client}</span></span>
             </button>
             <Link href={`/work/${project.slug}`} className={styles.caseLink} aria-label={t('view', { title: project.title })}>
-              <span className={styles.mobileTitle}>{project.title}</span><span aria-hidden="true">↗</span>
+              <span className={styles.mobileTitle}>{project.title}</span><span><ArrowIcon direction="up-right" /></span>
             </Link>
           </li>
         ))}
@@ -112,7 +113,7 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
             {active.highlights?.[0]?.text ? <div><dt>{t('myPart')}</dt><dd>{active.highlights[0].text}</dd></div> : null}
             {active.metrics?.[0] ? <div><dt>{t('result')}</dt><dd>{active.metrics[0].value} · {active.metrics[0].label}</dd></div> : null}
           </dl>
-          <Link href={`/work/${active.slug}`} className={styles.readCase}>{t('read')}<span aria-hidden="true">↗</span></Link>
+          <Link href={`/work/${active.slug}`} className={styles.readCase}>{t('read')}<span><ArrowIcon direction="up-right" /></span></Link>
         </div>
       </div>
     </div>

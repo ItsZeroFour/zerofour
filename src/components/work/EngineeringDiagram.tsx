@@ -3,6 +3,7 @@
 import { Fragment, useId, useState, type CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ProjectEngineering } from '@/lib/project-engineering';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import styles from './EngineeringDiagram.module.css';
 
 export function EngineeringDiagram({ diagram, nda }: { diagram: ProjectEngineering; nda?: boolean | null }) {
@@ -24,14 +25,14 @@ export function EngineeringDiagram({ diagram, nda }: { diagram: ProjectEngineeri
           <path key={selected} d={route} className={styles.signal} pathLength="1" />
         </svg>
         {diagram.nodes.map((item, i) => <Fragment key={item.id}><button type="button" className={styles.node} aria-pressed={selected === i} aria-controls={`${id}-detail ${id}-mobile-${i}`} onClick={() => setSelected(i)}>
-          <span className={styles.index}>{String(i + 1).padStart(2, '0')}<span aria-hidden="true">↗</span></span><span>{item.label}</span>
+          <span className={styles.index}>{String(i + 1).padStart(2, '0')}<ArrowIcon direction="up-right" /></span><span>{item.label}</span>
         </button><div id={`${id}-mobile-${i}`} className={`${styles.detail} ${styles.mobileDetail}`} hidden={selected !== i} aria-live="polite" aria-atomic="true">{selected === i ? detail : null}</div></Fragment>)}
       </div>
       <div id={`${id}-detail`} className={`${styles.detail} ${styles.desktopDetail}`} aria-live="polite" aria-atomic="true">
         <span className={styles.number} aria-hidden="true">{String(selected + 1).padStart(2, '0')}</span>
         {detail}
       </div>
-      <footer className={styles.foot}><span>{t('verified')}</span>{!nda ? <div>{diagram.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}</div> : null}</footer>
+      <footer className={styles.foot}><span>{t('verified')}</span>{!nda ? <div>{diagram.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{source.label} <ArrowIcon direction="up-right" /></a>)}</div> : null}</footer>
     </div>
   );
 }

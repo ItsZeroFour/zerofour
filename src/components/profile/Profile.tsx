@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { asImageMedia, asMedia, type SiteContent } from '@/lib/content';
 import portrait from '../../../public/images/portrait-tie.png';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import styles from './Profile.module.css';
 
 export async function Profile({ site }: { site: SiteContent }) {
@@ -38,7 +39,7 @@ export async function Profile({ site }: { site: SiteContent }) {
         </> : null}
         <div className={styles.team}>
           <h2 id="team-title">{t('teamLabel')}</h2><p>{p?.team || t('teamText')}</p>
-          {resume?.mimeType === 'application/pdf' ? <a href={`/${locale}/resume`} download className={styles.resume}>{t('resume')} <span aria-hidden="true">↓</span></a> : <a href="#contacts" className={styles.resume}>{nav('contacts')} <span aria-hidden="true">↗</span></a>}
+          {resume?.mimeType === 'application/pdf' ? <a href={`/${locale}/resume`} download className={styles.resume}>{t('resume')} <ArrowIcon direction="down" /></a> : <a href="#contacts" className={styles.resume}>{nav('contacts')} <ArrowIcon direction="up-right" /></a>}
         </div>
       </section>
     </>

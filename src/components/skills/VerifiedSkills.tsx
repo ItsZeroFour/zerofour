@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import styles from './VerifiedSkills.module.css';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
 
 const certificates = [
   { skill: 'JavaScript', level: 'advanced', file: 'javascript', until: '2027-11-25' },
@@ -29,7 +30,7 @@ export async function VerifiedSkills() {
                 <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <span className={styles.skill}>{certificate.skill}</span>
                 <span className={styles.details} id={`skill-${certificate.file}-details`}><span>{t(certificate.level)}</span><span>{t('validUntil')} <time dateTime={certificate.until}>{date.format(new Date(certificate.until))}</time></span></span>
-                <span className={styles.format} aria-hidden="true">PDF <span>↗</span></span>
+                <span className={styles.format} aria-hidden="true">PDF <span><ArrowIcon direction="up-right" /></span></span>
               </a>
             </li>
           ))}

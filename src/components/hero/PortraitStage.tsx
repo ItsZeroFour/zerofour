@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import type { PortraitScene } from './portrait-scene';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import styles from './PortraitStage.module.css';
 
 export function PortraitStage({ src, alternate, name, children }: { src: string; alternate: string; name: string; children?: ReactNode }) {
@@ -45,7 +46,7 @@ export function PortraitStage({ src, alternate, name, children }: { src: string;
       <div className={styles.controls}>
         {children}
         <button type="button" aria-pressed={second} onClick={() => { const next = !second; frame.current = next; setSecond(next); scene.current?.setFrame(next); }}>
-          <span className={styles.symbol} aria-hidden="true">↔</span><span>{t('changeFrame')}</span><span className={styles.counter} aria-hidden="true">{second ? '02' : '01'}</span>
+          <span className={styles.symbol}><ArrowIcon direction="swap" /></span><span>{t('changeFrame')}</span><span className={styles.counter} aria-hidden="true">{second ? '02' : '01'}</span>
         </button>
       </div>
     </>

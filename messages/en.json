@@ -31,7 +31,7 @@
     "copyEmail": "Copy email",
     "copied": "Email copied",
     "lang": "Перейти на русский",
-    "hint": "↑↓ select · ↵ open · esc close",
+    "hint": "Up/down — select · Enter — open · Esc — close",
     "approach": "About me",
     "about": "About me",
     "contacts": "Contacts"
@@ -121,7 +121,7 @@
     "resumeShort": "Résumé",
     "resume": "Download résumé",
     "portfolio": "Daniil Andreev · Portfolio",
-    "scroll": "Explore the work ↓",
+    "scroll": "Explore the work",
     "changeFrame": "Another frame"
   },
   "gallery": {

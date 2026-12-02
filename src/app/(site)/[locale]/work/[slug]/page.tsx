@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { asImageMedia, getProject, getProjects, getSite } from '@/lib/content';
 import { ProjectLens } from '@/components/work/ProjectLens';
 import { projectEngineering } from '@/lib/project-engineering';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import { Contacts } from '@/components/contacts/Contacts';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { metadataFor, projectSchema, safeJsonLd } from '@/lib/seo';
@@ -40,7 +41,7 @@ export default async function ProjectPage({ params }: Props) {
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(projectSchema(site, p, locale)) }} />
       <article className={styles.case}>
-        <Link href="/#work" className={styles.back}>↙ {t('back')}</Link>
+        <Link href="/#work" className={styles.back}><ArrowIcon direction="down-left" /> {t('back')}</Link>
         <header className={styles.head}>
           <p className={styles.kicker}>{String(index + 1).padStart(2, '0')} / {p.client}{p.nda ? ` / ${w('ndaShort')}` : ''}</p>
           <h1>{p.title}</h1>
@@ -59,8 +60,8 @@ export default async function ProjectPage({ params }: Props) {
         </section>
         {p.metrics?.length ? <dl className={styles.metrics} aria-label={w('results')}>{p.metrics.map((metric, i) => <div key={metric.id ?? i}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl> : null}
         {gallery.length ? <section className={styles.gallery} aria-labelledby="gallery-title"><h2 id="gallery-title">{t('gallery')}</h2>{gallery.map((row, i) => <figure key={row.id ?? i}><Image src={row.media.sizes?.wide?.url || row.media.url!} width={row.media.sizes?.wide?.width ?? row.media.width ?? 1600} height={row.media.sizes?.wide?.height ?? row.media.height ?? 1000} alt={row.media.alt ?? ''} sizes="(min-width: 80rem) 90vw, 100vw" />{row.caption ? <figcaption>{row.caption}</figcaption> : null}</figure>)}</section> : null}
-        {!p.nda && (p.liveUrl || p.repoUrl) ? <div className={styles.external}>{p.liveUrl ? <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">{w('live')} ↗</a> : null}{p.repoUrl ? <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">{w('repo')} ↗</a> : null}</div> : null}
-        {next ? <Link href={`/work/${next.slug}`} className={styles.next}><span>{t('next')}</span><strong>{next.title}</strong><span aria-hidden="true">↗</span></Link> : <Link href="/#work" className={styles.back}>{t('all')} ↗</Link>}
+        {!p.nda && (p.liveUrl || p.repoUrl) ? <div className={styles.external}>{p.liveUrl ? <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">{w('live')} <ArrowIcon direction="up-right" /></a> : null}{p.repoUrl ? <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">{w('repo')} <ArrowIcon direction="up-right" /></a> : null}</div> : null}
+        {next ? <Link href={`/work/${next.slug}`} className={styles.next}><span>{t('next')}</span><strong>{next.title}</strong><span><ArrowIcon direction="up-right" /></span></Link> : <Link href="/#work" className={styles.back}>{t('all')} <ArrowIcon direction="up-right" /></Link>}
       </article>
       <Contacts site={site} />
     </PageTransition>

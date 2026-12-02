@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './InterfaceReveal.module.css';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
 
 export function InterfaceReveal({ children, label, title, summary }: { children: ReactNode; label: string; title: string; summary: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -68,7 +69,7 @@ export function InterfaceReveal({ children, label, title, summary }: { children:
                 <p className={styles.summary}>{summary}</p>
               </div>
               <span className={styles.label}>{label}</span>
-              <span className={styles.direction}>↗</span>
+              <span className={styles.direction}><ArrowIcon direction="up-right" /></span>
             </div>
           </div>
         ))}

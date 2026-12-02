@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { asMedia, type SiteContent } from '@/lib/content';
 import { Mark } from '@/components/brand/Mark';
 import { SetType } from '@/components/motion/SetType';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import styles from './Contacts.module.css';
 
 export async function Contacts({ site }: { site: SiteContent }) {
@@ -38,7 +39,7 @@ export async function Contacts({ site }: { site: SiteContent }) {
           <span className={styles.emailLabel}>{t('email')}</span>
           <span className={styles.emailValue}>{site.email}</span>
           <span className={styles.emailArrow} aria-hidden="true">
-            ↗
+            <ArrowIcon direction="up-right" />
           </span>
         </a>
       ) : null}
@@ -49,7 +50,7 @@ export async function Contacts({ site }: { site: SiteContent }) {
             <a className={styles.link} href={l.href} target="_blank" rel="noopener noreferrer">
               <span className={styles.linkLabel}>{l.label}</span>
               <span className={styles.linkValue}>{l.value}</span>
-              <span aria-hidden="true">↗</span>
+              <span><ArrowIcon direction="up-right" /></span>
             </a>
           </li>
         ))}
@@ -58,7 +59,7 @@ export async function Contacts({ site }: { site: SiteContent }) {
             <a className={styles.link} href={`/${locale}/resume`} download>
               <span className={styles.linkLabel}>{t('resume')}</span>
               <span className={styles.linkValue}>PDF</span>
-              <span aria-hidden="true">↓</span>
+              <span><ArrowIcon direction="down" /></span>
             </a>
           </li>
         ) : null}
