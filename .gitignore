@@ -44,6 +44,10 @@ next-env.d.ts
 AGENTS.md
 AGENTS.override.md
 /DESIGN_BRIEF.md
+/PRODUCT.md
+/DESIGN.md
+/.impeccable/
+/.taste-skill/
 .codex/
 .agents/
 skills-lock.json

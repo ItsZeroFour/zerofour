@@ -23,16 +23,6 @@ export function CommandPalette({ label, telegram, email, projectCount }: Props) 
   const returnFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!open) return;
-    document.documentElement.dataset.menuOpen = '';
-    window.__lenis?.stop();
-    return () => {
-      delete document.documentElement.dataset.menuOpen;
-      window.__lenis?.start();
-    };
-  }, [open]);
-
-  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
@@ -65,8 +55,6 @@ export function CommandPalette({ label, telegram, email, projectCount }: Props) 
   }, [toast]);
 
   const run = useCallback((fn: () => void) => {
-    // Restart before navigation; Lenis otherwise ignores the selected scroll target.
-    window.__lenis?.start();
     setOpen(false);
     fn();
   }, []);
@@ -78,8 +66,12 @@ export function CommandPalette({ label, telegram, email, projectCount }: Props) 
     }
     const el = hash === '#top' ? document.body : document.querySelector<HTMLElement>(hash);
     if (!el) return;
-    if (window.__lenis) window.__lenis.scrollTo(hash === '#top' ? 0 : el, { duration: 1.6 });
-    else el.scrollIntoView({ block: 'start' });
+    const target = hash === '#top' ? document.querySelector<HTMLElement>('#main') : el;
+    if (target) {
+      target.tabIndex = -1;
+      returnFocus.current = target;
+    }
+    el.scrollIntoView({ block: 'start' });
   };
 
   const other = locale === 'ru' ? 'en' : 'ru';
@@ -111,7 +103,7 @@ export function CommandPalette({ label, telegram, email, projectCount }: Props) 
         className={styles.cmd}
       >
         <Command.Input className={styles.input} placeholder={t('placeholder')} />
-        <Command.List className={styles.list} data-lenis-prevent>
+        <Command.List className={styles.list}>
           <Command.Empty className={styles.empty}>{t('empty')}</Command.Empty>
 
           <Command.Group heading={t('groupNav')} className={styles.group}>

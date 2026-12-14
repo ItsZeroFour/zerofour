@@ -17,7 +17,7 @@ export const absoluteUrl = (path: string) => new URL(path, siteOrigin()).href;
 
 export function metadataFor(site: SiteContent, locale: Locale, project?: Project): Metadata {
   const path = project ? `/work/${encodeURIComponent(project.slug)}` : '';
-  const title = project ? `${project.title} · ZeroFour` : site.seoTitle || `${site.name} — ${site.role}`;
+  const title = project ? `${project.title} · ${site.name}` : site.seoTitle || `${site.name} — ${site.role}`;
   const description = project?.summary || site.seoDescription || site.lead;
   const image = asImageMedia(project?.cover) || asImageMedia(site.ogImage);
   const url = absoluteUrl(`/${locale}${path}`);
@@ -53,11 +53,28 @@ export function metadataFor(site: SiteContent, locale: Locale, project?: Project
 
 export const safeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
-export function siteSchema(site: SiteContent, locale: Locale) {
+export function siteSchema(site: SiteContent, locale: Locale, projects: Project[]) {
   const portrait = asImageMedia(site.portrait);
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'ProfilePage',
+        url: absoluteUrl(`/${locale}`),
+        inLanguage: locale,
+        mainEntity: { '@id': absoluteUrl('/#person') },
+        isPartOf: { '@id': absoluteUrl('/#website') },
+        hasPart: projects.map(project => {
+          const url = absoluteUrl(`/${locale}/work/${encodeURIComponent(project.slug)}`);
+          return {
+            '@type': 'CreativeWork',
+            '@id': `${url}#case-study`,
+            name: project.title,
+            url,
+            author: { '@id': absoluteUrl('/#person') },
+          };
+        }),
+      },
       {
         '@type': 'Person',
         '@id': absoluteUrl('/#person'),

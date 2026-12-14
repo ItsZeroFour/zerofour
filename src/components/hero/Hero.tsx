@@ -1,31 +1,54 @@
+import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { asImageMedia, asMedia, type SiteContent } from '@/lib/content';
-import { PortraitStage } from './PortraitStage';
+import { asMedia, type Project, type SiteContent } from '@/lib/content';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
+import { Nameplate } from './Nameplate';
+import { CodePortrait } from './CodePortrait';
 import styles from './Hero.module.css';
 
-export async function Hero({ site }: { site: SiteContent }) {
+const previews = [
+  ['kind-appliance-repair', 'kind'],
+  ['nordan', 'nordan'],
+  ['avgust-promo', 'august'],
+];
+
+export async function Hero({ site, projects }: { site: SiteContent; projects: Project[] }) {
   const t = await getTranslations('portrait');
   const locale = await getLocale();
   const resume = asMedia(site.resume);
-  const portrait = asImageMedia(site.portrait);
-  const words = site.name.trim().split(/\s+/);
+  const [first, ...last] = site.name.trim().split(/\s+/);
+
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.topline}>
-        <span>{site.role}</span><span className={styles.location}>{site.city}</span>
-        {resume?.mimeType === 'application/pdf' ? <a className={styles.resumeCompact} href={`/${locale}/resume`} download aria-label={t('resume')}>{t('resumeShort')} <ArrowIcon direction="down" /></a> : null}
+    <section className={styles.hero} aria-label={site.name}>
+      <h1 className={styles.title}>
+        <span className="visually-hidden">{site.name} — {site.role}</span>
+        <span aria-hidden="true"><Nameplate word={first} /></span>
+        <span aria-hidden="true"><Nameplate word={last.join(' ')} /></span>
+      </h1>
+      <CodePortrait />
+      <div className={styles.bio}>
+        <p className={styles.role}>
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <path key={index} d="M20 0V40" stroke="currentColor" strokeWidth="4.3" transform={`rotate(${index * 30} 20 20)`} />
+            ))}
+          </svg>
+          Frontend<br />Developer
+        </p>
+        {resume?.mimeType === 'application/pdf' && (
+          <a className={styles.resume} href={`/${locale}/resume`} download aria-label={t('resume')}>
+            {t('resumeShort')} <ArrowIcon direction="down" />
+          </a>
+        )}
       </div>
-      <h1 id="hero-title" className={styles.name}>{words.map((word, i) => <span key={`${word}-${i}`} style={{ '--word': i } as React.CSSProperties}>{word}{i < words.length - 1 ? ' ' : ''}</span>)}</h1>
-      <PortraitStage src={portrait?.url || '/images/portrait-front.png'} alternate="/images/portrait-tie.png" name={site.name} />
-      <div className={styles.intro}>
-        <p className={styles.lead}>{site.lead}</p>
-        <div className={styles.actions}>
-          <a className={styles.cta} href="#work"><span>{site.cta}</span><ArrowIcon direction="down-right" /></a>
-          {resume?.mimeType === 'application/pdf' ? <a className={styles.resume} href={`/${locale}/resume`} download>{t('resume')}<ArrowIcon direction="down" /></a> : null}
-        </div>
-      </div>
-      <div className={styles.bottom}><span>{t('portfolio')}</span><span>{t('scroll')}</span></div>
+      <a className={styles.work} href={projects.length ? '#work' : '#contacts'}>
+        {previews.map(([slug, file]) => projects.some(project => project.slug === slug && !project.nda) && (
+          <Image key={slug} className={styles.peek} alt="" width={432} height={242}
+            src={`/images/peek-${file}.webp`} fetchPriority="low" unoptimized />
+        ))}
+        <span>{projects.length ? site.cta : t('contact')}</span>
+        <ArrowIcon direction="down-right" />
+      </a>
     </section>
   );
 }

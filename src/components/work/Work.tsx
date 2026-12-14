@@ -1,23 +1,26 @@
 import { getLocale, getTranslations } from 'next-intl/server';
-import type { Project } from '@/lib/content';
+import type { Project } from '@/lib/content-types';
+import { Nameplate } from '@/components/hero/Nameplate';
 import { WorkGallery } from './WorkGallery';
-import { ArrowIcon } from '@/components/ui/ArrowIcon';
+import { projectPreview } from './project-preview';
 import styles from './Work.module.css';
 
 export async function Work({ projects }: { projects: Project[] }) {
-  const t = await getTranslations('work');
-  const locale = await getLocale();
   if (!projects.length) return null;
+  const t = await getTranslations();
+  const locale = await getLocale();
+  const title = t('work.title');
 
   return (
     <section id="work" className={styles.work} aria-labelledby="work-title">
-      <header className={styles.head}>
-        <p className={styles.kicker}><span>01 / {t('selected')}</span><span>{String(projects.length).padStart(2, '0')}</span></p>
-        <h2 id="work-title" className={styles.title}>{t('title')}</h2>
-        <p className={styles.intro}>{t('intro', { count: projects.length })}</p>
-        <a className={styles.download} href={`/portfolio/Daniil-Andreev-Engineering-Portfolio-${locale.toUpperCase()}.pdf`} download>{t('downloadPortfolio')} <ArrowIcon direction="down" /></a>
-      </header>
-      <WorkGallery projects={projects} />
+      <h2 id="work-title" className={styles.title}>
+        <span className="visually-hidden">{title}</span>
+        <span aria-hidden="true"><Nameplate word={title} /></span>
+      </h2>
+      <WorkGallery
+        pdf={`/portfolio/Daniil-Andreev-Engineering-Portfolio-${locale.toUpperCase()}.pdf`}
+        projects={projects.map(project => projectPreview(project, t))}
+      />
     </section>
   );
 }

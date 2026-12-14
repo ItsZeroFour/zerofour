@@ -1,0 +1,33 @@
+.art, .art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.art { pointer-events: none; overflow: hidden; }
+.art img { object-fit: cover; transition: transform var(--dur-base) var(--ease-scene); }
+.art svg {
+  position: absolute;
+  bottom: 5%;
+  left: 6%;
+  width: 88%;
+  font: 800 62px/1 var(--font-text);
+  letter-spacing: -3px;
+  text-transform: uppercase;
+  color: white;
+  filter: drop-shadow(0 1px 5px #0004);
+}
+.art:is([data-slug=avgust-promo], [data-slug=state-education-site]) svg {
+  font: 700 66px/1 Georgia, serif;
+  letter-spacing: 3px;
+  color: #fff4d7;
+}
+.art[data-slug=kind-appliance-repair] svg {
+  width: 64%;
+  height: 28%;
+  top: 1%;
+  text-transform: none;
+  font: italic 800 90px/1 var(--font-text);
+  letter-spacing: -6px;
+  color: #092848;
+}
+.art[data-slug=jobmaster] svg { top: 4%; width: 75%; }
+.art[data-slug=credit-applications] svg { top: 3%; width: 61%; color: #111; filter: none; }
+.art[data-slug=retail-promo-game] svg { color: #fff366; }
+.art[data-slug=ai-image-platform] svg { font: italic 60px/1 Georgia, serif; }
+.art[data-slug=dvordyor] svg { font-style: italic; }

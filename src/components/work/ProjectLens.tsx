@@ -1,47 +1,43 @@
 'use client';
 
 import Image from 'next/image';
-import { useId, useState } from 'react';
+import { useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { asImageMedia, type Project } from '@/lib/content-types';
-import type { ProjectEngineering } from '@/lib/project-engineering';
-import { EngineeringDiagram } from './EngineeringDiagram';
-import { ArrowIcon } from '@/components/ui/ArrowIcon';
+import type { MediaDoc } from '@/lib/content-types';
 import styles from './ProjectLens.module.css';
 
-export function ProjectLens({ project: p, number = 1, engineering }: { project: Project; number?: number; engineering?: ProjectEngineering }) {
+export function ProjectLens({ image, title }: { image: MediaDoc; title: string }) {
   const t = useTranslations('project');
-  const [view, setView] = useState<'product' | 'inside' | 'engineering'>('product');
-  const id = useId();
-  const cover = asImageMedia(p.cover);
-  const metric = p.metrics?.[0];
+  const dialog = useRef<HTMLDialogElement>(null);
+  const local = image.url!.startsWith('/images/screens/');
+  const alt = image.alt || title;
+  const wide = image.sizes?.wide;
+
   return (
-    <div className={styles.lens} data-inside={view !== 'product' ? '' : undefined}>
-      <div className={styles.toolbar}>
-        <span className={styles.identifier}>{String(number).padStart(2, '0')} / {p.slug}</span>
-        <div className={styles.switch} role="group" aria-label={t('switchLabel')}>
-          <button type="button" aria-pressed={view === 'product'} aria-controls={`${id}-product`} onClick={() => setView('product')}>{t(cover ? 'product' : 'overview')}</button>
-          <button type="button" aria-pressed={view === 'inside'} aria-controls={`${id}-inside`} onClick={() => setView('inside')}>{t('contribution')} <ArrowIcon direction="up-right" /></button>
-          {engineering ? <button type="button" className={styles.engineeringButton} aria-pressed={view === 'engineering'} aria-controls={`${id}-engineering`} onClick={() => setView('engineering')}>{t('howItWorks')} <span aria-hidden="true">+</span></button> : null}
+    <div className={styles.lens}>
+      <button type="button" className={styles.open} aria-haspopup="dialog"
+        aria-label={`${t('zoom')} · ${alt}`} onClick={() => dialog.current?.showModal()}>
+        <Image src={wide?.url || image.url!} alt={alt} unoptimized={local}
+          width={wide?.width ?? image.width ?? 1600} height={wide?.height ?? image.height ?? 900} sizes="94vw" />
+        <span aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+          </svg>
+        </span>
+      </button>
+      <dialog ref={dialog} className={styles.zoom} aria-label={alt} onClick={event => {
+        if (event.target === event.currentTarget) dialog.current?.close();
+      }}>
+        <button type="button" aria-label={t('close')} onClick={() => dialog.current?.close()}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M4 4l16 16M20 4 4 20" />
+          </svg>
+        </button>
+        <div tabIndex={0} role="region" aria-label={alt}>
+          <Image src={image.url!} width={image.width ?? 1600} height={image.height ?? 900} unoptimized alt={alt} />
         </div>
-      </div>
-      <div id={`${id}-product`} className={styles.product} hidden={view !== 'product'}>
-        {cover ? <Image src={cover.sizes?.wide?.url || cover.url!} alt={cover.alt ?? ''} width={cover.sizes?.wide?.width ?? cover.width ?? 1600} height={cover.sizes?.wide?.height ?? cover.height ?? 1000} sizes="(min-width: 80rem) 85vw, 100vw" className={styles.cover} /> : p.stages?.length ? <div className={styles.flow}><p className={styles.insideLabel}>{t('flow')}</p><ol className={styles.workflow}>{p.stages.map((stage, i) => <li key={stage.id ?? i}><span className={styles.stageIndex}>{String(i + 1).padStart(2, '0')} <ArrowIcon direction="down-right" /></span><strong>{stage.title}</strong>{stage.text ? <p>{stage.text}</p> : null}</li>)}</ol></div> : (
-          <div className={styles.poster}>
-            <span className={styles.posterIndex} aria-hidden="true">{String(number).padStart(2, '0')}</span>
-            <div className={styles.posterLead}><p className={styles.posterTitle}>{metric?.value || p.title}</p>{metric ? <p className={styles.metricCaption}>{metric.label}</p> : null}</div>
-            <div className={styles.posterFoot}><span>{p.client}</span><p className={styles.posterContribution}>{p.highlights?.[0]?.text || p.summary}</p></div>
-          </div>
-        )}
-      </div>
-      <div id={`${id}-inside`} className={styles.inside} hidden={view !== 'inside'}>
-        <p className={styles.insideLabel}>{t(p.highlights?.length ? 'contribution' : 'overview')}</p>
-        <ol className={styles.steps}>
-          {(p.highlights?.length ? p.highlights : [{ text: p.summary }]).map((h, i) => <li key={h.id ?? i}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><p>{h.text}</p></li>)}
-        </ol>
-        <p className={styles.stack}>{p.stack?.join(' / ')}</p>
-      </div>
-      {engineering ? <div id={`${id}-engineering`} hidden={view !== 'engineering'}>{view === 'engineering' ? <EngineeringDiagram diagram={engineering} nda={p.nda} /> : null}</div> : null}
+        <span>{t('pan')}</span>
+      </dialog>
     </div>
   );
 }

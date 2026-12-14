@@ -40,7 +40,7 @@
     "index": "01",
     "label": "Work",
     "title": "Work",
-    "intro": "{count} projects: the product task, my contribution, and an outcome I can substantiate.",
+    "intro": "Choose a project to see what I built.",
     "client": "Client",
     "role": "Role",
     "years": "Years",
@@ -56,7 +56,7 @@
     "selected": "Selected projects",
     "inspect": "Explore the project",
     "mapLabel": "Choose a project",
-    "downloadPortfolio": "Download engineering portfolio · PDF"
+    "downloadPortfolio": "Portfolio · PDF"
   },
   "approach": {
     "index": "02",
@@ -70,15 +70,39 @@
     "index": "04",
     "label": "Contacts",
     "title": "Say hello",
-    "lead": "Looking for a frontend developer? Tell me about your team and the work. I’m interested in tasks that take some figuring out.",
+    "top": "Back to top",
+    "manualCopy": "Copy the selected address",
+    "lead": "Tell me about your team and the role. I can walk you through a project in the interview.",
     "email": "Send an email",
     "resume": "Résumé",
     "colophon": "Built with Next.js and Payload · set in Science Gothic"
   },
   "profile": {
     "index": "02",
-    "experienceIndex": "03",
+    "process": {
+      "group": "How I worked at the studio",
+      "next": "Next stage — {stage}",
+      "team": "Team",
+      "code": "Code",
+      "release": "Release",
+      "play": "Play",
+      "game": {
+        "hint": "Jump over bugs. Tap the computer or press Space.",
+        "ready": "Start",
+        "running": "Jump",
+        "paused": "Resume",
+        "over": "Retry",
+        "score": "Score",
+        "best": "Best"
+      },
+      "codeText": "I built interfaces with React and Next.js. On the backend I used Node.js for passport scanning and checked giveaway eligibility through the VK API.",
+      "download": "Download résumé",
+      "skills": "Skills"
+    },
     "label": "About me",
+    "flip": "Flip the badge",
+    "back": "Show portrait",
+    "example": "For a loan application, I built a document scanner that runs in the browser. The camera takes a photo when the passport fits the frame. You can review it and retake it before submitting.",
     "title": "Daniil Andreev",
     "intro": "I’m a frontend developer based in Moscow. I worked at New Narrative from July 2022 to October 2026.",
     "body": "I was one of two frontend developers at the studio. I helped the team choose technologies and design the architecture. When needed, I also worked on Node.js backends and deployed projects to VPS servers.",
@@ -92,6 +116,10 @@
   },
   "project": {
     "back": "Back to projects",
+    "read": "Explore case",
+    "zoom": "Enlarge image",
+    "pan": "Swipe left or right",
+    "close": "Close image",
     "overview": "About the project",
     "inside": "How it works",
     "flow": "Interface flow",
@@ -118,25 +146,112 @@
     "verified": "Based on the project source"
   },
   "portrait": {
+    "codePortrait": "Show portrait in code",
+    "photo": "Photo",
+    "code": "Code",
+    "loan": "Loan applications",
+    "shortMetric": "LCP · Loans",
+    "contact": "Get in touch",
+    "proof": "I built a passport scanner that fills in loan applications and three mini-games for a campaign with {count} users.",
+    "material": "Sculpture finish",
+    "interact": "Drag or use the arrow keys to rotate the sculpture. Press to send a wave. Home resets the view.",
+    "reset": "Reset view",
+    "copper": "Copper",
+    "silver": "Silver",
+    "wire": "Contours",
     "resumeShort": "Résumé",
     "resume": "Download résumé",
     "portfolio": "Daniil Andreev · Portfolio",
     "scroll": "Explore the work",
     "changeFrame": "Another frame"
   },
+  "replay": {
+    "open": "Try August demo",
+    "close": "Back to cover",
+    "intro": "I built three mini-games and integrated VK sign-in. One codebase served the website and the VK Mini App.",
+    "audience": "The campaign reached {count} users.",
+    "profile": "Profile",
+    "task": "Task",
+    "firstTitle": "First visit",
+    "first": "Entrants must follow the group. Try checking membership with the box on or off.",
+    "member": "I follow the group in this demo",
+    "retryTitle": "Task incomplete",
+    "retry": "VK found no membership. Check the box below and try again.",
+    "firstAction": "Check membership",
+    "savedTitle": "Task complete",
+    "saved": "The server confirmed membership via the VK API and saved the result in your profile. What happens when you come back?",
+    "savedAction": "Sign in again",
+    "returnTitle": "Still complete",
+    "return": "The server found the saved result in your profile. You can continue playing immediately, with no second call to VK.",
+    "returnAction": "Start over",
+    "case": "View case study"
+  },
   "gallery": {
-    "task": "The task",
-    "myPart": "My work",
-    "result": "Project fact",
-    "choose": "Choose a project",
-    "list": "All published projects",
-    "preview": "Preview of {title}",
-    "view": "Open the {title} case study",
-    "read": "View case study",
-    "open": "Open spread",
-    "close": "Close spread",
-    "inside": "My contribution",
-    "counter": "{current} / {total}"
+    "mode": "Project view",
+    "posters": "Posters",
+    "list": "List",
+    "prev": "Previous project",
+    "next": "Next project",
+    "view": "View case study for {title}",
+    "read": "View case",
+    "select": "Select {title}",
+    "projects": {
+      "avgust-promo": {
+        "title": "August film campaign",
+        "caption": "Built mini-games for the web and VK Mini App. The campaign reached over 100,000 users.",
+        "poster": "August"
+      },
+      "kind-appliance-repair": {
+        "title": "Kind Appliance Repair",
+        "caption": "Built the service website from scratch and added lead source tracking.",
+        "poster": "Kind"
+      },
+      "credit-applications": {
+        "title": "Loan applications",
+        "caption": "Built a passport scanner that fills in the form. Cut LCP from 3.7 to 2.1 seconds.",
+        "poster": "Fintech"
+      },
+      "retail-promo-game": {
+        "title": "Retail promo game",
+        "caption": "Enabled sign-in through the retail app. The game had 40,000 registrations.",
+        "poster": "Promo game"
+      },
+      "ai-image-platform": {
+        "title": "AI image generation",
+        "caption": "Built a live queue and results view for a platform with over 10,000 users.",
+        "poster": "Imagine"
+      },
+      "state-education-site": {
+        "title": "University website",
+        "caption": "Built an accessible version for people with low vision, following GOST standards.",
+        "poster": "University"
+      },
+      "construction-sites": {
+        "title": "Construction websites",
+        "caption": "Built and deployed two Next.js sites with server rendering and enquiry forms.",
+        "poster": "Construction"
+      },
+      "nordan": {
+        "title": "Nordan",
+        "caption": "Built the storefront for an outdoor clothing and footwear brand.",
+        "poster": "Nordan"
+      },
+      "dashboard": {
+        "title": "Event map",
+        "caption": "Built an interactive map with event filters and date sorting.",
+        "poster": "Events"
+      },
+      "dvordyor": {
+        "title": "DVOR / DYOR",
+        "caption": "Built a switch between budget and premium car catalogues.",
+        "poster": "DVOR/DYOR"
+      },
+      "jobmaster": {
+        "title": "Jobmaster",
+        "caption": "Designed the journey from choosing a plan to submitting a hiring request.",
+        "poster": "Jobmaster"
+      }
+    }
   },
   "notFound": {
     "title": "Page not found",
@@ -157,6 +272,8 @@
   "faq": {
     "label": "FAQ",
     "title": "Questions and answers",
+    "next": "Open the next question",
+    "ask": "Ask a question",
     "role": {
       "question": "What do you do?",
       "answer": "I build interfaces with React and Next.js. I especially enjoy complex frontend problems where the solution still needs to be found."
@@ -174,7 +291,7 @@
       "answer": "Choose a project in the Work section and open its case study. Available materials and links are collected there. For projects under NDA, I only share information approved for publication."
     },
     "backend": {
-      "question": "You are a frontend developer, but you also write backend code. How deep does that go?",
+      "question": "What have you built on the backend?",
       "answer": "I built an API for passport scanning, giveaway checks through the VK API, and data delivery through ActiveMQ. I wrote the Node.js backend for those tasks."
     },
     "tooling": {
@@ -203,11 +320,16 @@
     }
   },
   "recommendations": {
-    "reference": "Professional reference",
     "alexander": "Alexander",
     "alexanderRole": "Technical Director, New Narrative",
-    "contactOnRequest": "Contact available on request",
-    "label": "Feedback",
+    "intro": "We worked together at the studio. Alexander can tell you how I worked with the team and took features through to release.",
+    "request": "Request contact details",
+    "draft": "Message to Daniil",
+    "message": "Hi Daniil, I’d like to learn more about your work at New Narrative. Could you put me in touch with Alexander for a reference?",
+    "subject": "Reference from New Narrative",
+    "close": "Close draft",
+    "email": "Email",
+    "contacts": "Contacts",
     "title": "Recommendations",
     "source": "Source"
   },
@@ -219,14 +341,16 @@
     "image": "Image · AVIF / WebP"
   },
   "verifiedSkills": {
-    "label": "Verified",
-    "title": "Skills with evidence",
-    "description": "Independent assessments of theoretical knowledge. Open any certificate to review the result.",
+    "label": "Verified skills",
+    "title": "Skills",
+    "description": "Theory certificates",
+    "next": "Next disk",
+    "previous": "Previous disk",
     "issuer": "National IT Competency Assessment System · Ministry of Digital Development of Russia",
-    "advanced": "Advanced level",
-    "intermediate": "Intermediate level",
-    "basic": "Basic level",
-    "validUntil": "Valid until",
+    "advanced": "Advanced",
+    "intermediate": "Intermediate",
+    "basic": "Basic",
+    "validUntil": "Until",
     "open": "Open {skill} certificate — PDF, new tab"
   }
 }

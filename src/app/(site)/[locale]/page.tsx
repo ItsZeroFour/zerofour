@@ -23,8 +23,8 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <PageTransition>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(siteSchema(site, locale)) }} />
-      <Hero site={site} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(siteSchema(site, locale, projects)) }} />
+      <Hero site={site} projects={projects} />
       <Work projects={projects} />
       <Profile site={site} />
       <VerifiedSkills />

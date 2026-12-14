@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { cssMilliseconds } from '@/components/motion/css-time';
 import type { Fact } from '@/lib/content-types';
 
-export type DossierContent = { title: string; subtitle: string; summary: string; contribution: string; number: string; imageUrl?: string; metric?: Fact; insideLabel: string };
+export type DossierContent = { title: string; subtitle: string; summary: string; contribution: string; number: string; metric?: Fact; insideLabel: string };
 export type Dossier = { setProject(project: DossierContent): void; setOpen(value: boolean): void; dispose(): void };
 
 export function mountDossier(host: HTMLDivElement, initial: DossierContent, onReady: () => void, onUnavailable: () => void): Dossier {
@@ -113,7 +113,8 @@ export function mountDossier(host: HTMLDivElement, initial: DossierContent, onRe
     if (disposed) return;
     current = project;
     const version = ++revision;
-    imageReady = !project.imageUrl;
+    const image = host.querySelector('img');
+    imageReady = !image;
     const face = canvas();
     const ctx = face.getContext('2d')!;
     ctx.fillStyle = paper; ctx.fillRect(0, 0, 1280, 830);
@@ -128,9 +129,9 @@ export function mountDossier(host: HTMLDivElement, initial: DossierContent, onRe
       if (disposed || revision !== version) return;
       frontTexture?.dispose(); frontTexture = makeTexture(face); front.map = frontTexture; lining.map = frontTexture; front.needsUpdate = lining.needsUpdate = true; wake();
     };
-    if (project.imageUrl) {
-      const image = new Image();
-      image.onload = () => {
+    if (image) {
+      image.loading = 'eager';
+      image.decode().then(() => {
         if (disposed || revision !== version) return;
         ctx.fillStyle = paper; ctx.fillRect(0, 0, 1280, 830);
         ctx.fillStyle = ink; ctx.font = `500 33px ${textFont}`;
@@ -143,14 +144,11 @@ export function mountDossier(host: HTMLDivElement, initial: DossierContent, onRe
         ctx.fillText(`${project.number} / ${project.subtitle}`, 58, 790, 1164);
         imageReady = true;
         updateFace();
-      };
-      image.onerror = () => {
+      }).catch(() => {
         if (disposed || revision !== version) return;
         imageReady = true;
         updateFace();
-      };
-      // Use the site's image endpoint so remote CMS media can be used as a canvas texture.
-      image.src = `/_next/image?url=${encodeURIComponent(project.imageUrl)}&w=1080&q=75`;
+      });
     } else updateFace();
     const page = canvas();
     const inner = page.getContext('2d')!;

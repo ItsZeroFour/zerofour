@@ -1,121 +1,164 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { asImageMedia, type Project } from '@/lib/content-types';
-import type { Dossier, DossierContent } from './project-dossier';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
+import { Poster } from './Poster';
 import styles from './WorkGallery.module.css';
 
-export function WorkGallery({ projects }: { projects: Project[] }) {
+type Entry = {
+  slug: string;
+  featured?: boolean | null;
+  nda?: boolean | null;
+  title: string;
+  caption: string;
+  poster: string;
+  image?: string | null;
+};
+
+const number = (value: number) => String(value).padStart(2, '0');
+
+export function WorkGallery({ projects, pdf }: { projects: Entry[]; pdf: string }) {
   const t = useTranslations('gallery');
-  const initial = projects.find(project => project.featured) ?? projects[0];
-  const [selected, setSelected] = useState(initial?.id);
-  const [open, setOpen] = useState(false);
-  const [ready, setReady] = useState(false);
-  const active = projects.find(project => project.id === selected) ?? initial;
-  const id = useId();
-  const host = useRef<HTMLDivElement>(null);
-  const dossier = useRef<Dossier | null>(null);
-  const cover = asImageMedia(active?.cover);
-  const content = useMemo<DossierContent>(() => ({
-    title: active?.title ?? '',
-    subtitle: active?.client || active?.role || '',
-    summary: active?.summary ?? '',
-    contribution: active?.highlights?.[0]?.text || active?.role || '',
-    number: String(projects.findIndex(project => project.id === active?.id) + 1).padStart(2, '0'),
-    imageUrl: cover?.sizes?.card?.url || cover?.url || undefined,
-    metric: active?.metrics?.[0],
-    insideLabel: t('inside'),
-  }), [active, cover, projects, t]);
-  const latest = useRef(content);
+  const work = useTranslations('work');
+  const [list, setList] = useState(false);
+  const [selected, setIndex] = useState(() => Math.max(0, projects.findIndex(p => p.featured)));
+  const gallery = useRef<HTMLDivElement>(null);
+  const drag = useRef({ id: -1, start: 0, moved: false, step: 1 });
+  const center = useRef<HTMLAnchorElement>(null);
+  const count = projects.length;
+  const index = selected % count;
+  const active = projects[index];
+  const step = (by: number) => setIndex(i => (i + by + count) % count);
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    if (drag.current.id !== event.pointerId) return;
+    const dx = event.clientX - drag.current.start;
+    if (event.type === 'pointerup' && Math.abs(dx) > 32) step(dx < 0 ? 1 : -1);
+    drag.current.id = -1;
+    delete event.currentTarget.dataset.dragging;
+    event.currentTarget.style.removeProperty('--drag');
+  }
 
   useEffect(() => {
-    latest.current = content;
-    dossier.current?.setProject(content);
-  }, [content]);
-
-  useEffect(() => {
-    const element = host.current;
-    if (!element) return;
-    let live = true;
+    const section = gallery.current?.closest('section');
+    if (!section) return;
+    let dealt = false;
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      import('./project-dossier').then(({ mountDossier }) => {
-        if (!live) return;
-        dossier.current = mountDossier(element, latest.current, () => { if (live) setReady(true); }, () => { if (live) setReady(false); });
-      }).catch(() => { /* Project images and links remain available without WebGL. */ });
-    }, { rootMargin: '200px' });
-    observer.observe(element);
+      section.toggleAttribute('data-visible', entry.isIntersecting);
+      if (!dealt && entry.intersectionRatio >= .2) {
+        dealt = true;
+        section.setAttribute('data-deal', '');
+      }
+    }, { rootMargin: '-65px 0px 0px', threshold: [0, .2] });
+    observer.observe(section);
+    const showArchive = () => {
+      if (location.hash === '#archive') setList(true);
+    };
+    showArchive();
+    window.addEventListener('hashchange', showArchive);
     return () => {
-      live = false;
       observer.disconnect();
-      dossier.current?.dispose();
-      dossier.current = null;
+      window.removeEventListener('hashchange', showArchive);
     };
   }, []);
 
-  if (!active) return null;
-  const choose = (value: Project['id']) => {
-    if (value === active.id) return;
-    setSelected(value);
-    setOpen(false);
-    dossier.current?.setOpen(false);
-  };
+  useEffect(() => {
+    if (list && location.hash === '#archive') gallery.current?.closest('section')?.scrollIntoView();
+  }, [list]);
 
   return (
-    <div className={styles.gallery}>
-      <div className={styles.mobilePicker}>
-        <label htmlFor={`${id}-choose`}>{t('choose')}</label>
-        <select id={`${id}-choose`} value={String(active.id)} aria-controls={`${id}-preview`} onChange={event => {
-          const project = projects.find(item => String(item.id) === event.target.value);
-          if (project) choose(project.id);
-        }}>
-          {projects.map(project => <option key={project.id} value={String(project.id)}>{project.title}</option>)}
-        </select>
+    <div className={styles.gallery} ref={gallery} data-list={list || undefined}
+      onAnimationEnd={event => event.currentTarget.closest('section')?.removeAttribute('data-deal')}
+      onKeyDown={event => {
+        if (list || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          step(event.key === 'ArrowLeft' ? -1 : 1);
+          if (event.target === center.current) requestAnimationFrame(() => center.current?.focus({ preventScroll: true }));
+        }
+      }}>
+      {!list && <>
+        <div className={styles.stage}
+          onPointerDown={event => {
+            if (!event.isPrimary || event.button !== 0 || count < 2) return;
+            const spread = Number(getComputedStyle(event.currentTarget).getPropertyValue('--spread'));
+            drag.current = { id: event.pointerId, start: event.clientX, moved: false, step: center.current!.clientWidth * spread };
+            (event.target as Element).setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={event => {
+            if (drag.current.id !== event.pointerId) return;
+            const x = event.clientX - drag.current.start;
+            if (Math.abs(x) < 6 && !drag.current.moved) return;
+            drag.current.moved = true;
+            const stage = event.currentTarget;
+            const width = drag.current.step;
+            stage.dataset.dragging = '';
+            stage.style.setProperty('--drag', String(Math.max(-1, Math.min(1, x / width))));
+          }}
+          onPointerUp={endDrag}
+          onLostPointerCapture={endDrag}
+          onClickCapture={event => {
+            if (event.detail && drag.current.moved) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }}>
+          {projects.map((project, i) => {
+            const half = Math.floor(count / 2);
+            const offset = (i - index + count + half) % count - half;
+            if (Math.abs(offset) > 3) return null;
+            return (
+              <div key={project.slug} className={styles.slot}
+                style={{ '--offset': offset, zIndex: 4 - Math.abs(offset) } as CSSProperties}
+                inert={Math.abs(offset) > 2}>
+                <Poster project={project} />
+                {offset === 0
+                  ? <Link ref={center} draggable={false} href={`/work/${project.slug}`} aria-label={t('view', { title: project.title })}><ArrowIcon direction="up-right" /></Link>
+                  : <button type="button" tabIndex={-1} aria-label={t('select', { title: project.title })} onClick={() => setIndex(i)} />}
+              </div>
+            );
+          })}
+        </div>
+        {count > 1 && <div className={styles.pager}>
+          <button type="button" aria-label={t('prev')} onClick={() => step(-1)}><ArrowIcon direction="down" /></button>
+          <span>{number(index + 1)} <span>/ {number(count)}</span></span>
+          <button type="button" aria-label={t('next')} onClick={() => step(1)}><ArrowIcon direction="down" /></button>
+        </div>}
+        <div className={styles.info} aria-live="polite" aria-atomic="true">
+          <h3>{active.title}{active.nda && <sup> NDA</sup>}</h3>
+          <p>{active.caption}</p>
+        </div>
+        <Link className={styles.open} href={`/work/${active.slug}`}>{t('read')} <ArrowIcon direction="up-right" /></Link>
+      </>}
+      <div className={styles.mode} role="group" aria-label={t('mode')}>
+        <button type="button" aria-pressed={!list} onClick={() => setList(false)}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M7 3h10v18H7zM4 5 1 6l2 13h1M20 5l3 1-2 13h-1" />
+          </svg>{t('posters')}
+        </button>
+        <button type="button" aria-pressed={list} onClick={() => setList(true)}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14" />
+          </svg>{t('list')}
+        </button>
       </div>
-      <ol className={styles.projects} id="archive" aria-label={t('list')}>
-        {projects.map((project, index) => (
-          <li key={project.id} className={styles.row} data-active={project.id === active.id || undefined}>
-            <button type="button" className={styles.choose} aria-pressed={project.id === active.id} aria-controls={`${id}-preview`} onClick={() => choose(project.id)}>
-              <span className={styles.index}>{String(index + 1).padStart(2, '0')}</span>
-              <span className={styles.rowCopy}><span className={styles.rowTitle}>{project.title}</span><span className={styles.rowRole}>{project.role || project.client}</span></span>
-            </button>
-            <Link href={`/work/${project.slug}`} className={styles.caseLink} aria-label={t('view', { title: project.title })}>
-              <span className={styles.mobileTitle}>{project.title}</span><span><ArrowIcon direction="up-right" /></span>
+      <a className={styles.pdf} href={pdf} download>{work('downloadPortfolio')} <ArrowIcon direction="down" /></a>
+      <ol className={styles.archive} id="archive" aria-label={work('archive')}>
+        {projects.map((p, i) => (
+          <li key={p.slug}>
+            <Link href={`/work/${p.slug}`} prefetch={false}>
+              <span>{number(i + 1)}</span>
+              {p.image ? <Image alt="" src={p.image} width={55} height={69} unoptimized /> : <span />}
+              <strong>{p.title}{p.nda && <sup> NDA</sup>}</strong>
+              <span>{p.caption}</span>
+              <ArrowIcon direction="up-right" />
             </Link>
           </li>
         ))}
       </ol>
-      <div id={`${id}-preview`} className={styles.preview} data-dossier-ready={ready || undefined} aria-labelledby={`${id}-title`}>
-        <Link href={`/work/${active.slug}`} className={styles.visualLink} aria-label={t('view', { title: active.title })}>
-          <div ref={host} id={`${id}-object`} className={styles.visual} role="img" aria-label={t('preview', { title: active.title })}>
-            <div className={styles.fallback}>
-              {cover ? <Image key={cover.id} src={cover.sizes?.card?.url || cover.url!} width={cover.sizes?.card?.width ?? cover.width ?? 1280} height={cover.sizes?.card?.height ?? cover.height ?? 800} sizes="(min-width: 80rem) 55vw, (min-width: 48rem) 60vw, 100vw" alt="" loading="eager" className={styles.cover} /> : <div className={styles.typeCover}><span>{content.number} / {active.client}</span><strong>{active.title}</strong><p>{active.role}</p></div>}
-            </div>
-          </div>
-        </Link>
-        <div className={styles.controls}>
-          <span>{t('counter', { current: content.number, total: String(projects.length).padStart(2, '0') })}</span>
-          <button type="button" disabled={!ready} aria-expanded={open} aria-controls={`${id}-object`} onClick={() => {
-            dossier.current?.setOpen(!open);
-            setOpen(!open);
-          }}>{t(open ? 'close' : 'open')}<span aria-hidden="true">{open ? '−' : '+'}</span></button>
-        </div>
-        <div className={styles.story}>
-          <div className={styles.activeMeta}><span>{active.client}</span>{active.nda ? <span>NDA</span> : active.year ? <span>{active.year}</span> : null}</div>
-          <h3 id={`${id}-title`} key={active.id} aria-live="polite">{active.title}</h3>
-          <dl className={styles.evidence}>
-            <div><dt>{t('task')}</dt><dd>{active.summary}</dd></div>
-            {active.highlights?.[0]?.text ? <div><dt>{t('myPart')}</dt><dd>{active.highlights[0].text}</dd></div> : null}
-            {active.metrics?.[0] ? <div><dt>{t('result')}</dt><dd>{active.metrics[0].value} · {active.metrics[0].label}</dd></div> : null}
-          </dl>
-          <Link href={`/work/${active.slug}`} className={styles.readCase}>{t('read')}<span><ArrowIcon direction="up-right" /></span></Link>
-        </div>
-      </div>
     </div>
   );
 }

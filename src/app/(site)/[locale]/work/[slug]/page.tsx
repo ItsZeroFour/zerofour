@@ -3,11 +3,17 @@ import Image from 'next/image';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { routing } from '@/i18n/routing';
+import { routing, type Locale } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
-import { asImageMedia, getProject, getProjects, getSite } from '@/lib/content';
-import { ProjectLens } from '@/components/work/ProjectLens';
+import { asImageMedia, getProjects, getSite, type Project } from '@/lib/content';
+import { englishCase } from '@/lib/case-translations';
+import { EngineeringDiagram } from '@/components/work/EngineeringDiagram';
 import { projectEngineering } from '@/lib/project-engineering';
+import { Poster } from '@/components/work/Poster';
+import { projectPreview } from '@/components/work/project-preview';
+import { localScreens } from '@/components/work/local-screens';
+import { ProjectLens } from '@/components/work/ProjectLens';
+import { Mark } from '@/components/brand/Mark';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import { Contacts } from '@/components/contacts/Contacts';
 import { PageTransition } from '@/components/motion/PageTransition';
@@ -15,53 +21,142 @@ import { metadataFor, projectSchema, safeJsonLd } from '@/lib/seo';
 import styles from './page.module.css';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
+const number = (value: number) => String(value).padStart(2, '0');
+
+export async function generateStaticParams() {
+  const projects = await getProjects(routing.defaultLocale);
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+function caseContent(project: Project, locale: Locale, t: Awaited<ReturnType<typeof getTranslations>>) {
+  const p = locale === 'en' ? englishCase(project) : project;
+  const preview = projectPreview(p, t);
+  const cover = p.nda ? null : asImageMedia(p.cover);
+  const local = cover?.url && localScreens[cover.url];
+  return {
+    ...p, preview, title: preview.title,
+    cover: local ? { ...cover!, url: local, sizes: undefined, alt: preview.title } : cover,
+  };
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
-  const [p, site] = await Promise.all([getProject(locale, slug), getSite(locale)]);
-  if (!p) {
-    const t = await getTranslations({ locale, namespace: 'notFound' });
-    return { title: `${t('title')} · ZeroFour`, robots: { index: false, follow: true }, alternates: null, openGraph: null, twitter: null };
+  const [projects, site, t] = await Promise.all([getProjects(locale), getSite(locale), getTranslations({ locale })]);
+  const project = projects.find(item => item.slug === slug);
+  if (!project) {
+    return { title: `${t('notFound.title')} · ZeroFour`, robots: { index: false, follow: true }, alternates: null, openGraph: null, twitter: null };
   }
-  return metadataFor(site, locale, p);
+  return metadataFor(site, locale, caseContent(project, locale, t));
 }
 
 export default async function ProjectPage({ params }: Props) {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [p, projects, site, t, w] = await Promise.all([getProject(locale, slug), getProjects(locale), getSite(locale), getTranslations('project'), getTranslations('work')]);
-  if (!p) notFound();
-  const index = projects.findIndex((item) => item.id === p.id);
-  const next = projects.length > 1 ? projects[(index + 1) % projects.length] : null;
-  const story = [{ label: t('challenge'), text: p.challenge }, { label: t('decision'), text: p.decision }, { label: t('outcome'), text: p.outcome }].filter((row) => row.text);
-  const gallery = (p.gallery ?? []).flatMap((row) => { const media = asImageMedia(row.image); return media ? [{ ...row, media }] : []; });
+  const [projects, site, t] = await Promise.all([getProjects(locale), getSite(locale), getTranslations()]);
+  const index = projects.findIndex(item => item.slug === slug);
+  if (index === -1) notFound();
+  const p = caseContent(projects[index], locale, t);
+  const count = projects.length;
+  const next = count > 1 ? projectPreview(projects[(index + 1) % count], t) : null;
+  const previous = projects[(index + count - 1) % count];
+  const story = (['challenge', 'decision', 'outcome'] as const).filter(key => p[key]);
+  const diagram = projectEngineering[slug]?.[locale];
+  const year = p.year?.replace(/^(\d{4})\s*[-–—]\s*\1$/, '$1').replace(/[—–-]\s*$/, `— ${t('work.now')}`);
+  const facts = [
+    [t('work.client'), p.client],
+    [t('work.years'), year],
+    [t('work.role'), p.role],
+    [t('work.stack'), p.stack?.join(' / ')],
+  ].filter(([, value]) => value);
+  const gallery = p.nda ? [] : (p.gallery ?? []).flatMap(row => {
+    const media = asImageMedia(row.image);
+    return media ? [{ ...row, media }] : [];
+  });
+  const longest = Math.max(...p.title.split(/\s+/).map(word => word.length));
+  const hasDetails = Boolean(p.cover || p.metrics?.length || story.length || p.summary !== p.preview.caption ||
+    p.highlights?.length || p.stages?.length || diagram || gallery.length);
+
   return (
     <PageTransition>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(projectSchema(site, p, locale)) }} />
       <article className={styles.case}>
-        <Link href="/#work" className={styles.back}><ArrowIcon direction="down-left" /> {t('back')}</Link>
-        <header className={styles.head}>
-          <p className={styles.kicker}>{String(index + 1).padStart(2, '0')} / {p.client}{p.nda ? ` / ${w('ndaShort')}` : ''}</p>
-          <h1>{p.title}</h1>
-          <p className={styles.summary}>{p.summary}</p>
-          <dl className={styles.meta}>
-            {p.role ? <div><dt>{w('role')}</dt><dd>{p.role}</dd></div> : null}
-            {p.year ? <div><dt>{w('years')}</dt><dd>{p.year.replace(/[—–-]\s*$/, `— ${w('now')}`)}</dd></div> : null}
-            {p.stack?.length ? <div><dt>{w('stack')}</dt><dd>{p.stack.join(' / ')}</dd></div> : null}
-          </dl>
+        <header className={styles.hero}>
+          <nav className={styles.nav} aria-label={t('project.related')}>
+            <Link href="/#work" className={styles.back}><ArrowIcon direction="down" />{t('project.back')}</Link>
+            {next && <>
+              <Link className={styles.previous} href={`/work/${previous.slug}`} aria-label={t('gallery.prev')}><ArrowIcon direction="down" /></Link>
+              <span>{number(index + 1)} <span>/ {number(count)}</span></span>
+              <Link className={styles.forward} href={`/work/${next.slug}`} aria-label={t('gallery.next')}><ArrowIcon direction="down" /></Link>
+            </>}
+          </nav>
+          <div className={styles.intro}>
+            <div className={styles.heading}>
+              <h1 style={{ '--longest': longest } as React.CSSProperties}>{p.title}</h1>
+              {p.nda && <span className={styles.nda}>{t('work.ndaShort')}</span>}
+            </div>
+            <a className={styles.album} href={hasDetails ? '#details' : undefined} aria-label={t('project.read')} tabIndex={-1}>
+              <div className={styles.disc}>
+                <Image src="/images/record.webp" alt="" width={1000} height={1000} unoptimized loading="eager" draggable={false} />
+                <Mark className={styles.stamp} />
+              </div>
+              <div className={styles.sleeve}>
+                <Poster project={p.preview} eager />
+              </div>
+            </a>
+            <p className={styles.summary}>{p.preview.caption}</p>
+            <div className={styles.actions}>
+              {hasDetails && <a className={styles.read} href="#details">{t('project.read')} <ArrowIcon direction="down" /></a>}
+              {!p.nda && p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">{t('work.live')} <ArrowIcon direction="up-right" /></a>}
+              {!p.nda && p.repoUrl && <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">{t('work.repo')} <ArrowIcon direction="up-right" /></a>}
+            </div>
+          </div>
+          {!!facts.length && <dl className={styles.meta}>
+            {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>}
         </header>
-        <ProjectLens project={p} number={index + 1} engineering={projectEngineering[p.slug]?.[locale === 'en' ? 'en' : 'ru']} />
-        {story.length ? <section className={styles.story} aria-label={t('inside')}>{story.map((row) => <div key={row.label}><h2>{row.label}</h2><p>{row.text}</p></div>)}</section> : null}
-        <section className={styles.contribution} aria-labelledby="contribution-title">
-          <h2 id="contribution-title">{t('contribution')}</h2>
-          <ol>{(p.highlights ?? []).map((row, i) => <li key={row.id ?? i}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><p>{row.text}</p></li>)}</ol>
-        </section>
-        {p.metrics?.length ? <dl className={styles.metrics} aria-label={w('results')}>{p.metrics.map((metric, i) => <div key={metric.id ?? i}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl> : null}
-        {gallery.length ? <section className={styles.gallery} aria-labelledby="gallery-title"><h2 id="gallery-title">{t('gallery')}</h2>{gallery.map((row, i) => <figure key={row.id ?? i}><Image src={row.media.sizes?.wide?.url || row.media.url!} width={row.media.sizes?.wide?.width ?? row.media.width ?? 1600} height={row.media.sizes?.wide?.height ?? row.media.height ?? 1000} alt={row.media.alt ?? ''} sizes="(min-width: 80rem) 90vw, 100vw" />{row.caption ? <figcaption>{row.caption}</figcaption> : null}</figure>)}</section> : null}
-        {!p.nda && (p.liveUrl || p.repoUrl) ? <div className={styles.external}>{p.liveUrl ? <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">{w('live')} <ArrowIcon direction="up-right" /></a> : null}{p.repoUrl ? <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">{w('repo')} <ArrowIcon direction="up-right" /></a> : null}</div> : null}
-        {next ? <Link href={`/work/${next.slug}`} className={styles.next}><span>{t('next')}</span><strong>{next.title}</strong><span><ArrowIcon direction="up-right" /></span></Link> : <Link href="/#work" className={styles.back}>{t('all')} <ArrowIcon direction="up-right" /></Link>}
+
+        {hasDetails && <div id="details" className={styles.details}>
+          {p.cover && <ProjectLens image={p.cover} title={p.title} />}
+          {!!p.metrics?.length && <dl className={styles.metrics} aria-label={t('work.results')}>
+            {p.metrics.map(m => <div key={m.id ?? m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+          </dl>}
+          {story.length ? story.map(key => (
+            <section key={key} className={styles.row}>
+              <h2>{t(`project.${key}`)}</h2><p>{p[key]}</p>
+            </section>
+          )) : p.summary !== p.preview.caption && (
+            <section className={styles.row}><h2>{t('project.overview')}</h2><p>{p.summary}</p></section>
+          )}
+          {!!p.highlights?.length && <section className={styles.row}>
+            <h2>{t('project.contribution')}</h2>
+            <ol>
+              {p.highlights.map((row, i) => <li key={row.id ?? i}><span aria-hidden="true">{number(i + 1)}</span>{row.text}</li>)}
+            </ol>
+          </section>}
+          {!p.cover && !!p.stages?.length && <section className={styles.row}>
+            <h2>{t('project.flow')}</h2>
+            <ol>{p.stages.map((stage, i) => <li key={stage.id ?? i}>
+              <span aria-hidden="true">{number(i + 1)}</span>
+              <div><strong>{stage.title}</strong>{stage.text && <p>{stage.text}</p>}</div>
+            </li>)}</ol>
+          </section>}
+          {diagram && <EngineeringDiagram diagram={diagram} nda={p.nda} />}
+          {!!gallery.length && <section className={styles.gallery}>
+            <h2>{t('project.gallery')}</h2>
+            {gallery.map(row => <figure key={row.id ?? row.media.id}>
+              <ProjectLens image={row.media} title={row.caption || p.title} />
+              {row.caption && <figcaption>{row.caption}</figcaption>}
+            </figure>)}
+          </section>}
+        </div>}
+
+        {next ? <Link className={styles.next} href={`/work/${next.slug}`}>
+          <div><span>{t('project.next')}</span><strong>{next.title}</strong></div>
+          <div className={styles.peek}><Poster project={next} /></div>
+          <ArrowIcon direction="up-right" />
+        </Link> : <Link className={styles.back} href="/#work">{t('project.all')} <ArrowIcon direction="down-left" /></Link>}
       </article>
       <Contacts site={site} />
     </PageTransition>
