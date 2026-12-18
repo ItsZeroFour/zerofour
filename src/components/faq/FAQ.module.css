@@ -99,6 +99,18 @@
   line-height: 1.36;
   letter-spacing: -.022em;
 }
+.answer a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--tap-min);
+  width: fit-content;
+  max-width: 100%;
+  color: var(--blue);
+  font-weight: 500;
+}
+.answer a:is(:hover, :focus-visible) { text-decoration: underline; }
+.answer a:active { color: var(--ink); }
 .ask {
   display: inline-flex;
   align-items: center;

@@ -10,7 +10,6 @@ import styles from './WorkGallery.module.css';
 
 type Entry = {
   slug: string;
-  featured?: boolean | null;
   nda?: boolean | null;
   title: string;
   caption: string;
@@ -24,7 +23,7 @@ export function WorkGallery({ projects, pdf }: { projects: Entry[]; pdf: string 
   const t = useTranslations('gallery');
   const work = useTranslations('work');
   const [list, setList] = useState(false);
-  const [selected, setIndex] = useState(() => Math.max(0, projects.findIndex(p => p.featured)));
+  const [selected, setIndex] = useState(0);
   const gallery = useRef<HTMLDivElement>(null);
   const drag = useRef({ id: -1, start: 0, moved: false, step: 1 });
   const center = useRef<HTMLAnchorElement>(null);

@@ -1,0 +1,30 @@
+.record {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  user-select: none;
+}
+.record img {
+  width: 100%;
+  height: auto;
+  rotate: var(--spin, 0deg);
+  transition: rotate var(--dur-base) var(--ease-scene);
+}
+.label {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 38.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--portfolio-ink);
+  background: var(--portfolio-signal);
+  font: 650 18cqw/1 var(--font-text);
+  letter-spacing: -.08em;
+  font-variant-numeric: tabular-nums;
+}
+.label svg { width: 65%; }
+

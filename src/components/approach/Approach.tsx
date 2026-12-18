@@ -1,31 +1,27 @@
 import { getTranslations } from 'next-intl/server';
-import type { SiteContent } from '@/lib/content';
-import { SetType } from '@/components/motion/SetType';
-import { ApproachScene } from './ApproachScene';
-import styles from './Approach.module.css';
+import { Link } from '@/i18n/navigation';
+import type { Project } from '@/lib/content-types';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
+import { Nameplate } from '@/components/hero/Nameplate';
+import { Camera } from './Camera';
+import styles from './Method.module.css';
 
-export async function Approach({ site }: { site: SiteContent }) {
+export async function Approach({ projects }: { projects: Project[] }) {
   const t = await getTranslations('approach');
-  const principles = site.principles ?? [];
-  if (!principles.length) return null;
+  const scanner = projects.some(project => project.slug === 'credit-applications');
 
   return (
-    <section id="approach" className={styles.section} aria-labelledby="approach-title">
-      <header className={styles.head}>
-        <p className={styles.kicker}>
-          <span>{t('index')}</span>
-          <span aria-hidden="true">—</span>
-          <span>{t('label')}</span>
-        </p>
-        <h2 id="approach-title" className={styles.title}>
-          <SetType text={t('title')} />
-        </h2>
-        <p className={styles.intro}>{t('intro')}</p>
-      </header>
-      <ApproachScene
-        principles={principles}
-        labels={{ kicker: `${t('index')} — ${t('label')}`, mirror: t('mirror'), print: t('print') }}
-      />
+    <section id="approach" className={styles.method} aria-labelledby="approach-title">
+      <h2 id="approach-title">
+        <span className="visually-hidden">{t('title')}</span>
+        <span aria-hidden="true"><Nameplate word={t('word')} /></span>
+      </h2>
+      <Camera />
+      {scanner && (
+        <Link className={styles.case} href="/work/credit-applications">
+          {t('case')} <ArrowIcon direction="up-right" />
+        </Link>
+      )}
     </section>
   );
 }

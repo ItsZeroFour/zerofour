@@ -73,12 +73,12 @@ export const Site: GlobalConfig = {
               type: 'row',
               fields: [
                 {
-                  name: 'openToWork',
+                  name: 'openToWork', hidden: true,
                   label: { ru: 'Показывать «Открыт к предложениям»', en: 'Show “Open to offers”' },
                   type: 'checkbox',
                   defaultValue: true,
                 },
-                { name: 'statusText', label: { ru: 'Текст статуса', en: 'Status text' }, type: 'text', localized: true },
+                { name: 'statusText', hidden: true, label: { ru: 'Текст статуса', en: 'Status text' }, type: 'text', localized: true },
               ],
             },
           ],

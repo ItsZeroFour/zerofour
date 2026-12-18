@@ -3,10 +3,9 @@ import Image from 'next/image';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { routing, type Locale } from '@/i18n/routing';
+import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { asImageMedia, getProjects, getSite, type Project } from '@/lib/content';
-import { englishCase } from '@/lib/case-translations';
 import { EngineeringDiagram } from '@/components/work/EngineeringDiagram';
 import { projectEngineering } from '@/lib/project-engineering';
 import { Poster } from '@/components/work/Poster';
@@ -28,8 +27,7 @@ export async function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
 
-function caseContent(project: Project, locale: Locale, t: Awaited<ReturnType<typeof getTranslations>>) {
-  const p = locale === 'en' ? englishCase(project) : project;
+function caseContent(p: Project, t: Awaited<ReturnType<typeof getTranslations>>) {
   const preview = projectPreview(p, t);
   const cover = p.nda ? null : asImageMedia(p.cover);
   const local = cover?.url && localScreens[cover.url];
@@ -47,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) {
     return { title: `${t('notFound.title')} · ZeroFour`, robots: { index: false, follow: true }, alternates: null, openGraph: null, twitter: null };
   }
-  return metadataFor(site, locale, caseContent(project, locale, t));
+  return metadataFor(site, locale, caseContent(project, t));
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -57,7 +55,7 @@ export default async function ProjectPage({ params }: Props) {
   const [projects, site, t] = await Promise.all([getProjects(locale), getSite(locale), getTranslations()]);
   const index = projects.findIndex(item => item.slug === slug);
   if (index === -1) notFound();
-  const p = caseContent(projects[index], locale, t);
+  const p = caseContent(projects[index], t);
   const count = projects.length;
   const next = count > 1 ? projectPreview(projects[(index + 1) % count], t) : null;
   const previous = projects[(index + count - 1) % count];
@@ -75,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
     return media ? [{ ...row, media }] : [];
   });
   const longest = Math.max(...p.title.split(/\s+/).map(word => word.length));
-  const hasDetails = Boolean(p.cover || p.metrics?.length || story.length || p.summary !== p.preview.caption ||
+  const hasDetails = Boolean(p.detail || p.cover || p.metrics?.length || story.length || p.summary !== p.preview.caption ||
     p.highlights?.length || p.stages?.length || diagram || gallery.length);
 
   return (
@@ -129,6 +127,9 @@ export default async function ProjectPage({ params }: Props) {
           )) : p.summary !== p.preview.caption && (
             <section className={styles.row}><h2>{t('project.overview')}</h2><p>{p.summary}</p></section>
           )}
+          {p.detail && <section className={styles.row}>
+            <h2>{p.detail.heading}</h2><p>{p.detail.text}</p>
+          </section>}
           {!!p.highlights?.length && <section className={styles.row}>
             <h2>{t('project.contribution')}</h2>
             <ol>

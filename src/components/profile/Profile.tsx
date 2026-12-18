@@ -10,16 +10,14 @@ export async function Profile({ site }: { site: SiteContent }) {
   const p = site.profile;
   const resume = asMedia(site.resume);
   const [first, second] = t('label').split(' ');
-  // The published Russian bio has an incomplete opening sentence.
-  const body = p?.body?.replace('В студии был фронтендеров. ', '') || t('body');
   return (
     <>
       <About
         name={p?.title || site.name}
         city={site.city}
         intro={p?.intro || t('intro')}
-        body={body}
-        focus={p?.focus || t('focusText')}
+        body={p?.body || t('body')}
+        stackTitle={<Nameplate word={t('stack')} />}
       >
         <Nameplate word={first} />
         <Nameplate word={second} />

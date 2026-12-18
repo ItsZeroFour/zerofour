@@ -1,3 +1,4 @@
+import contacts from '@/lib/contacts.json';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { asMedia, type SiteContent } from '@/lib/content';
 import { Mark } from '@/components/brand/Mark';
@@ -11,6 +12,7 @@ export async function Contacts({ site }: { site: SiteContent }) {
   const resume = asMedia(site.resume);
   const locale = await getLocale();
   const links = [
+    { label: t('habr'), href: contacts.habr },
     { label: 'GitHub', href: site.github },
     { label: 'LinkedIn', href: site.linkedin },
     { label: 'hh.ru', href: site.hh },

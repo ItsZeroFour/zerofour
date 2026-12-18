@@ -7,6 +7,10 @@
    ========================================================================== */
 
 :root {
+  --portfolio-signal: #f8ff66;
+  --portfolio-paper: #f5f5f1;
+  --portfolio-ink: #151515;
+  --portfolio-blue: #1341ea;
   /* ---- Цвет: 1 доминанта (бумага/тушь) + 1 акцент + нейтрали ---------- */
   --color-paper: #f4f3ee;          /* фон, тёплая бумага */
   --color-paper-deep: #eceae2;     /* смена фона секций */
@@ -158,6 +162,8 @@
 
   /* ---- Движение: медленно и плавно --------------------------------------- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);       /* expo-out, основное */
+  --ease-assemble: cubic-bezier(.58, 0, .13, 1);
+  --ease-fold: cubic-bezier(.4, 0, .8, .35);
   --ease-scene: cubic-bezier(0.22, 1, 0.36, 1);    /* сцена загрузки: ровнее expo */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-press: cubic-bezier(0.3, 0, 0.2, 1);

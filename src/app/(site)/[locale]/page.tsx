@@ -5,6 +5,7 @@ import { routing } from '@/i18n/routing';
 import { getProjects, getSite } from '@/lib/content';
 import { Hero } from '@/components/hero/Hero';
 import { Work } from '@/components/work/Work';
+import { Approach } from '@/components/approach/Approach';
 import { Profile } from '@/components/profile/Profile';
 import { VerifiedSkills } from '@/components/skills/VerifiedSkills';
 import { Contacts } from '@/components/contacts/Contacts';
@@ -26,10 +27,11 @@ export default async function HomePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(siteSchema(site, locale, projects)) }} />
       <Hero site={site} projects={projects} />
       <Work projects={projects} />
+      <Approach projects={projects} />
       <Profile site={site} />
       <VerifiedSkills />
       <Recommendations site={site} />
-      <FAQ site={site} />
+      <FAQ site={site} projects={projects} />
       <Contacts site={site} />
     </PageTransition>
   );

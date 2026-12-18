@@ -1,3 +1,4 @@
+import contacts from './contacts.json';
 import type { Metadata } from 'next';
 import type { Locale } from '@/i18n/routing';
 import { asImageMedia, type Project, type SiteContent } from './content-types';
@@ -83,7 +84,7 @@ export function siteSchema(site: SiteContent, locale: Locale, projects: Project[
         description: site.lead,
         url: absoluteUrl(`/${locale}#about`),
         image: absoluteUrl(portrait?.url || '/images/portrait-front.png'),
-        sameAs: [site.github, site.linkedin, site.hh].filter(Boolean),
+        sameAs: [contacts.habr, site.github, site.linkedin, site.hh].filter(Boolean),
       },
       {
         '@type': 'WebSite',

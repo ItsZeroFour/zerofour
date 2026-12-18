@@ -59,6 +59,7 @@ export type Project = {
   year?: string | null;
   role?: string | null;
   summary: string;
+  detail?: { heading: string; text: string } | null;
   challenge?: string | null;
   decision?: string | null;
   outcome?: string | null;

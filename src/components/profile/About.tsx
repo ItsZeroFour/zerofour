@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Mark } from '@/components/brand/Mark';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
+import { stack } from './stack';
 import styles from './About.module.css';
 
 type Props = {
@@ -12,7 +13,7 @@ type Props = {
   city?: string | null;
   intro: string;
   body: string;
-  focus: string;
+  stackTitle: ReactNode;
   children: ReactNode;
 };
 
@@ -24,7 +25,7 @@ function swing(element: HTMLElement, degrees: number) {
   })), { duration: 1440 });
 }
 
-export function About({ name, city, intro, body, focus, children }: Props) {
+export function About({ name, city, intro, body, stackTitle, children }: Props) {
   const t = useTranslations('profile');
   const cover = useTranslations('portrait');
   const section = useRef<HTMLElement>(null);
@@ -35,33 +36,47 @@ export function About({ name, city, intro, body, focus, children }: Props) {
 
   useEffect(() => {
     const host = section.current!;
+    const showStack = () => {
+      if (location.hash === '#stack') setBack(true);
+      if (location.hash === '#about') setBack(false);
+    };
+    showStack();
+    window.addEventListener('hashchange', showStack);
     let entered = false;
     const observer = new IntersectionObserver(([entry]) => {
-      host.toggleAttribute('data-visible', entry.isIntersecting);
+      host.toggleAttribute('data-visible', entry.intersectionRatio >= .1);
       if (!entered && entry.intersectionRatio >= .25) {
         entered = true;
         if (drag.current.id === -1) motion.current = swing(badge.current!, -22);
       }
-    }, { rootMargin: '-65px 0px 0px', threshold: [0, .25] });
+    }, { rootMargin: '-65px 0px 0px', threshold: [0, .1, .25] });
     observer.observe(host);
     return () => {
+      window.removeEventListener('hashchange', showStack);
       motion.current?.cancel();
       observer.disconnect();
     };
   }, []);
 
   return (
-    <section id="about" ref={section} className={styles.about} aria-labelledby="about-title" data-back={back || undefined}>
-      <h2 className={styles.title} id="about-title">
-        <span className="visually-hidden">{t('label')}</span>
+    <section id="about" ref={section} className={styles.about} aria-labelledby="about-title"
+      data-back={back || undefined} onFocus={event => {
+        if (event.target === event.currentTarget) setBack(false);
+      }}>
+      <span className={styles.anchor} id="stack" tabIndex={-1} onFocus={() => {
+        setBack(true);
+        document.getElementById('about-title')?.focus({ preventScroll: true });
+      }} />
+      <h2 className={styles.title} id="about-title" tabIndex={-1}>
+        <span className="visually-hidden">{t(back ? 'stackLabel' : 'label')}</span>
         <span className={styles.words} aria-hidden="true">
-          {children}
+          {back ? stackTitle : children}
           <svg className={styles.stroke} viewBox="0 0 360 236" fill="none" preserveAspectRatio="none">
             <path pathLength="1" d="M296 28C254 1 98 18 42 73C-33 146 16 226 142 219C270 212 374 138 342 66C310 -6 106 12 51 84" />
           </svg>
         </span>
       </h2>
-      <button type="button" className={styles.handle} aria-controls="profile-story"
+      <button type="button" aria-pressed={back} className={styles.handle} aria-controls="profile-story"
         onClick={event => {
           if (event.detail && event.target === badge.current && drag.current.moved) return;
           setBack(value => !value);
@@ -108,7 +123,7 @@ export function About({ name, city, intro, body, focus, children }: Props) {
               </span>
               <span className={styles.identity}>
                 <strong>{name}</strong>
-                <span>Frontend Developer</span>
+                <span>Frontend Engineer</span>
               </span>
               <span className={styles.seal}>
                 <svg viewBox="0 0 40 40">
@@ -139,9 +154,14 @@ export function About({ name, city, intro, body, focus, children }: Props) {
           <p className={styles.body}>{body}</p>
         </div>
         <div aria-hidden={!back}>
-          <span className="visually-hidden">{t('focusLabel')}</span>
-          <p className={styles.lead}>{focus}</p>
-          <p className={styles.body}>{t('example')}</p>
+          <dl className={styles.stack}>
+            {stack.map((items, i) => (
+              <div key={items}>
+                <dt>{t(`layers.${i}`)}</dt>
+                <dd>{items}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
       <div className={styles.actions}>

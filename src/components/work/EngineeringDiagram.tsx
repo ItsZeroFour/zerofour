@@ -16,7 +16,7 @@ export function EngineeringDiagram({ diagram, nda }: { diagram: ProjectEngineeri
   const route = points.map((p, i) => i === 0 ? `M${p.x} ${p.y}` : `H${(p.x + points[i - 1].x) / 2}V${p.y}H${p.x}`).join(' ');
 
   return (
-    <section className={styles.engineering}>
+    <section id="implementation" className={styles.engineering}>
       <header className={styles.head}>
         <p>{t('kicker')}</p>
         <h2>{diagram.title}</h2>

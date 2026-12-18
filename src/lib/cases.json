@@ -1,0 +1,222 @@
+{
+  "credit-applications": {
+    "ru": {
+      "summary": "Чтобы заполнить заявку, достаточно навести камеру телефона на паспорт. Перед отправкой снимок можно переснять, а после распознавания исправить данные в форме.",
+      "heading": "Как ускорил загрузку",
+      "detail": "Страницу замедляли тяжёлые изображения. Я перевёл их в WebP и включил отложенную загрузку (lazy loading) для картинок ниже первого экрана. Компоненты, которые нужны позже, подключил через динамический импорт. LCP измерял в Lighthouse до и после изменений. Вместо 3,7 секунды получилось 2,1.",
+      "highlights": [
+        "Браузер обрезает видео под размер экрана. Я пересчитал координаты рамки для исходного кадра и вырезал нужную область через Canvas.",
+        "Написал API на Node.js, подключил распознавание через МТС RIM и вход через Mobile ID.",
+        "Перенёс сайт, сервер и админку Strapi с Бегета в Яндекс Облако."
+      ]
+    },
+    "en": {
+      "summary": "Applicants point their phone at a passport. The camera takes a photo once the document fits the guide. They can retake it and check the form after recognition.",
+      "heading": "Page load time",
+      "detail": "Large images slowed the page down. I converted all site images to WebP, enabled lazy loading below the fold and used dynamic imports for components needed later. I measured LCP in Lighthouse before and after the changes. It dropped from 3.7 to 2.1 seconds.",
+      "highlights": [
+        "I accounted for browser cropping by mapping the guide back to the original video frame and extracting that region with Canvas.",
+        "I built a Node.js API, integrated MTS RIM for recognition and added Mobile ID sign-in.",
+        "I moved the site, backend and Strapi admin panel from Beget to Yandex Cloud."
+      ]
+    }
+  },
+  "ai-image-platform": {
+    "ru": {
+      "summary": "Сервисом воспользовались больше 10 тысяч человек. Каждый мог загрузить фотографию и следить за своим местом в очереди.",
+      "heading": "Что происходит, если время вышло",
+      "detail": "Под нагрузкой генерация иногда занимает больше времени, чем показывает таймер. Я использовал отсчёт только для оценки времени ожидания. Переход к результату привязал к ответу сервера с именем готового файла.",
+      "highlights": [
+        "Добавил сжатие фотографии в браузере перед отправкой на сервер.",
+        "На сервере собрал граф обработки для ComfyUI и настроил сохранение готовых изображений.",
+        "Добавил ссылку, по которой можно открыть готовую картинку. Если в адресе нет имени файла, приложение возвращает человека к выбору фотографии."
+      ]
+    },
+    "en": {
+      "summary": "More than 10,000 people used the service. Generation time varies, so people can track their place in the queue without refreshing the page.",
+      "heading": "When the countdown runs out",
+      "detail": "Under load the countdown can finish before the image is ready. I kept the timer as an estimate and made the results page wait for the filename from the server.",
+      "highlights": [
+        "I compressed photos in the browser before upload.",
+        "I prepared the ComfyUI workflow on the server and saved the generated images.",
+        "I added shareable result links. If a link has no filename, the app takes the user back to photo upload."
+      ]
+    }
+  },
+  "retail-promo-game": {
+    "ru": {
+      "summary": "Покупатели открывали игру внутри приложения магазина. Важно было сохранить вход в аккаунт и прогресс игрока. Заказчику каждый день требовался отчёт об игре.",
+      "heading": "Как избежать повторной выдачи приза",
+      "detail": "Игрок может закрыть приложение, не успев скопировать промокод. Я сохранял выигрыш в профиле. При повторном запросе сервер проверял, какой код уже получил игрок.",
+      "highlights": [
+        "Настроил вход из WebView. Сервер проверяет параметры запуска и передаёт JWT в HttpOnly cookie.",
+        "На сервере задал порядок списания попыток. Сначала игрок тратит обычные попытки, потом бонусные.",
+        "Для ежедневного отчёта я агрегировал данные в MongoDB и отправлял их заказчику через ActiveMQ по протоколу STOMP."
+      ]
+    },
+    "en": {
+      "summary": "Shoppers opened the game inside the retailer’s app. We needed to recognise signed-in players, keep their progress and send daily reports to the retailer.",
+      "heading": "Preventing duplicate prizes",
+      "detail": "Players could close the app immediately after winning. I stored the level result and prize in the player profile. The server checked previous awards before issuing a code.",
+      "highlights": [
+        "I added WebView sign-in. The server validates launch parameters and sets a JWT in an HttpOnly cookie.",
+        "I implemented server-side attempt tracking. Bonus attempts are only spent once regular attempts run out.",
+        "I aggregated data in MongoDB and scheduled daily exports via ActiveMQ over STOMP."
+      ]
+    }
+  },
+  "state-education-site": {
+    "ru": {
+      "summary": "Вместе с командой мы выбрали Feature-Sliced Design. Я работал над формами для абитуриентов и редактором, в котором сотрудники университета обновляют страницы.",
+      "heading": "Как устроен предпросмотр",
+      "detail": "Историю правок я храню в Redux, а в iframe передаю только текущую версию страницы. После перезагрузки iframe нужно дождаться события load и заново отправить содержимое.",
+      "highlights": [
+        "Добавил отмену и повтор правок через redux-undo.",
+        "В формах для абитуриентов проверял поля до отправки и показывал ошибки, если сервер отклонял заявку.",
+        "Написал тесты на Jest и React Testing Library. Сценарии в браузере проверял в Playwright."
+      ]
+    },
+    "en": {
+      "summary": "Our team chose Feature-Sliced Design. I worked on application forms for prospective students and the page editor that university staff use to update the site.",
+      "heading": "Keeping the preview in sync",
+      "detail": "I kept edit history in Redux and sent only the current page to the preview iframe. Each time the iframe reloads, the editor has to wait for it to finish loading and resend the content.",
+      "highlights": [
+        "I integrated redux-undo so editors can undo and redo changes.",
+        "I added field validation and surfaced server errors in applicant forms.",
+        "I tested components with Jest and React Testing Library and browser flows with Playwright."
+      ]
+    }
+  },
+  "avgust-promo": {
+    "ru": {
+      "summary": "Для розыгрыша участник должен был подписаться на сообщество, оставить комментарий и сделать репост.",
+      "heading": "Как проверял участие",
+      "detail": "Можно нажать «Поделиться» и закрыть окно, так и не опубликовав запись. Поэтому сервер на Node.js запрашивал подтверждение через VK API и только потом засчитывал задание.",
+      "highlights": [
+        "Написал основную часть фронтенда. По домену приложение определяет, запустить сайт или VK Mini App.",
+        "В мини-приложении получил параметры запуска через VK Bridge и передал их на сервер для входа.",
+        "Разделил прогресс трёх игр. Сервер проверяет победу в каждой игре отдельно."
+      ]
+    },
+    "en": {
+      "summary": "To enter the draw, players had to follow the community, leave a comment and share a post.",
+      "heading": "Verifying participation",
+      "detail": "A player can close the share dialog without posting. I checked the VK API for confirmation before marking the task complete.",
+      "highlights": [
+        "I built most of the frontend. The domain determines whether the app runs as a website or a VK Mini App.",
+        "I used VK Bridge to get launch parameters and passed them to the server for sign-in.",
+        "I tracked the three games separately. The server verifies each win before recording progress."
+      ]
+    }
+  },
+  "kind-appliance-repair": {
+    "ru": {
+      "summary": "Служба ремонта принимает заказы с главной и со страниц услуг. Диспетчеру важно знать, какая техника сломалась, а маркетологу нужно связать обращение с рекламной кампанией.",
+      "heading": "Какие данные передавал в CRM",
+      "detail": "К контактам клиента я добавил тип техники, адрес страницы и UTM-метки. Теперь при разборе заявки видно, с какой страницы её отправили и по какой рекламе пришёл клиент.",
+      "highlights": [
+        "Собрал страницы услуг и форму записи с проверкой полей. Клиент указывает индекс и удобное время визита.",
+        "Подключил отзывы Google через Trustindex. В админке можно скрыть отдельный отзыв.",
+        "При обновлении шаблонов сохранил настройки поисковой индексации и проверил отправку формы."
+      ]
+    },
+    "en": {
+      "summary": "Customers could book a repair from the home page or a service page. The company needed to know which appliance needed repair and where the enquiry came from.",
+      "heading": "What reaches the CRM",
+      "detail": "I sent the page URL, appliance type and UTM parameters with the contact details. Dispatchers can identify the service and marketing can trace the campaign.",
+      "highlights": [
+        "I built service pages and a booking form that validates input and collects a ZIP code and preferred appointment time.",
+        "I connected Google reviews via Trustindex and let staff hide individual reviews in the admin panel.",
+        "I preserved indexing settings and tested form submission after template changes."
+      ]
+    }
+  },
+  "construction-sites": {
+    "ru": {
+      "summary": "Две строительные компании хотели, чтобы поисковые системы индексировали описания услуг.",
+      "heading": "Почему выбрал серверный рендеринг",
+      "detail": "При первом запросе Next.js отдаёт HTML с текстом страницы. Поисковый робот может прочитать описание услуги до того, как выполнится JavaScript.",
+      "highlights": [
+        "Подключил формы заявок и настроил аналитику на обоих сайтах.",
+        "Развернул сайты и привязал домены sdstroy21.ru и aobig.ru."
+      ]
+    },
+    "en": {
+      "summary": "Two construction companies needed service pages that search crawlers could read on the first request.",
+      "heading": "Page delivery",
+      "detail": "I chose server rendering in Next.js. The server returns HTML with the page content, so crawlers can read the text without waiting for JavaScript to run.",
+      "highlights": [
+        "I set up enquiry forms and analytics on both sites.",
+        "I deployed the sites and configured sdstroy21.ru and aobig.ru."
+      ]
+    }
+  },
+  "dashboard": {
+    "ru": {
+      "summary": "По карте можно выбрать подходящее событие и узнать, где оно пройдёт. Статистику по мероприятиям я вынес на графики.",
+      "highlights": [
+        "Связал фильтр с картой, чтобы на ней оставались только мероприятия выбранного типа.",
+        "Для сравнения показателей использовал несколько видов графиков из Recharts."
+      ]
+    },
+    "en": {
+      "summary": "People could find events on the map and compare event statistics on a set of charts.",
+      "highlights": [
+        "I built the event type filter and date sorting in React.",
+        "I used several chart types in Recharts to compare event statistics."
+      ]
+    }
+  },
+  "dvordyor": {
+    "ru": {
+      "summary": "Компания привозит машины из Азии и Европы. В разделе DVOR собраны доступные модели, в DYOR представлены автомобили премиум-класса.",
+      "highlights": [
+        "Настроил переключение между каталогами DVOR и DYOR.",
+        "Написал калькулятор, который оценивает, сколько времени потребуется, чтобы накопить на машину.",
+        "Добавил чат-бота и форму для связи с менеджером."
+      ]
+    },
+    "en": {
+      "summary": "The company imports cars from Asia and Europe. DVOR lists lower-priced models and DYOR covers the premium range.",
+      "highlights": [
+        "I connected the DVOR and DYOR switch to the catalog selection so shoppers can browse both ranges on one site.",
+        "I built a calculator that estimates how long it will take to save for a car.",
+        "I embedded a chatbot and added an enquiry form."
+      ]
+    }
+  },
+  "nordan": {
+    "ru": {
+      "summary": "По условиям проекта интернет-магазин одежды и обуви нужно было собрать без фреймворков.",
+      "highlights": [
+        "Написал HTML и CSS для страниц каталога. Интерактивные элементы подключил на JavaScript.",
+        "Оптимизировал загрузку страниц и подготовил их к индексации."
+      ]
+    },
+    "en": {
+      "summary": "The brief called for a clothing and footwear catalog without a frontend framework.",
+      "highlights": [
+        "I wrote the responsive HTML and CSS and implemented the catalog logic in JavaScript.",
+        "I worked on load time and prepared the pages for search indexing."
+      ]
+    }
+  },
+  "jobmaster": {
+    "ru": {
+      "summary": "Готового макета не было. Я начал с условий двух тарифов и продумал, как перейти от сравнения услуг к заявке. Подключение формы к API заказчик планировал позже.",
+      "highlights": [
+        "Для тарифов Basic и Pro написал общий компонент. В обеих карточках услуги идут в одном порядке, чтобы их было проще сравнить.",
+        "Добавил проверку контактных данных в браузере. Форму подготовил к подключению API.",
+        "Проверил навигацию и форму на разных экранах и в нескольких браузерах."
+      ]
+    },
+    "en": {
+      "summary": "The client supplied service descriptions and prices. I used the two plans as a starting point for the page layout. API integration was scheduled for a later stage.",
+      "highlights": [
+        "I used a shared component for Basic and Pro so visitors could compare the same items across plans.",
+        "I added browser validation for contact details and prepared the form for API integration.",
+        "I checked navigation and the form across browsers and screen sizes."
+      ]
+    }
+  }
+}

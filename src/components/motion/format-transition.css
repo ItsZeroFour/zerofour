@@ -1,0 +1,141 @@
+/* Keep the cover above the unfolding paper in both directions. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition-type(fold, unfold) {
+    /* Turbopack scopes literal view-transition names in CSS modules. */
+    --vt-given-name: given-name;
+    --vt-family-name: family-name;
+    --vt-portrait: portrait;
+    --vt-signature: signature;
+    --vt-mode-switch: mode-switch;
+    --vt-resume: resume;
+    --vt-role: role;
+    --vt-cover-link: cover-link;
+    --vt-job: job;
+    --vt-skills-list: skills-list;
+    --vt-results: results;
+    --vt-case-a: case-a;
+    --vt-case-b: case-b;
+    --vt-case-c: case-c;
+    --vt-contact-line: contact-line;
+    --travel: calc(var(--dur-base) + var(--dur-fast));
+    --settle: var(--ease-assemble);
+    --turn: var(--ease-scene);
+    --direction: normal;
+    --delay: calc(var(--dur-fast) + var(--stagger-item));
+  }
+  :root:active-view-transition-type(unfold) {
+    --direction: reverse;
+    --delay: 0ms;
+    --turn: var(--ease-fold);
+  }
+
+  ::view-transition-group(given-name),
+  ::view-transition-group(family-name),
+  ::view-transition-group(portrait),
+  ::view-transition-group(signature),
+  ::view-transition-group(mode-switch),
+  ::view-transition-group(resume),
+  ::view-transition-group(role) {
+    animation-duration: var(--travel);
+    animation-timing-function: var(--settle);
+    z-index: 3;
+  }
+  ::view-transition-group(family-name) { animation-delay: var(--stagger-letter); }
+  ::view-transition-group(portrait) { z-index: 4; }
+  ::view-transition-group(signature) { z-index: 5; }
+  ::view-transition-group(mode-switch) { z-index: 6; }
+  ::view-transition-old(given-name), ::view-transition-old(family-name) { display: none; }
+  ::view-transition-new(given-name), ::view-transition-new(family-name) {
+    animation: none;
+    height: 100%;
+    object-fit: fill;
+  }
+  /* Always scale the full-size cover, never the thumbnail. */
+  :root:active-view-transition-type(fold)::view-transition-new(portrait),
+  :root:active-view-transition-type(unfold)::view-transition-old(portrait) { display: none; }
+  :root:active-view-transition-type(fold)::view-transition-old(portrait),
+  :root:active-view-transition-type(unfold)::view-transition-new(portrait) {
+    animation: none;
+    height: 100%;
+    object-fit: cover;
+  }
+  ::view-transition-old(role), ::view-transition-old(resume) {
+    animation: tuck var(--dur-fast) ease-in both;
+  }
+  ::view-transition-new(role), ::view-transition-new(resume) {
+    animation: tuck var(--dur-dialog) ease-in calc(4 * var(--stagger-item)) reverse both;
+  }
+  :root:active-view-transition-type(fold)::view-transition-new(.page-enter) {
+    animation: print-line var(--dur-base) var(--ease-scene) calc(4 * var(--stagger-item)) both;
+  }
+  ::view-transition-image-pair(portrait),
+  ::view-transition-image-pair(signature) {
+    animation: tilt-print var(--travel) var(--settle) var(--direction) both;
+  }
+  ::view-transition-image-pair(mode-switch) {
+    animation: flip-switch var(--travel) var(--ease-in-out) var(--direction) both;
+  }
+  ::view-transition-old(mode-switch), ::view-transition-old(signature) { animation: hide-side var(--travel) linear both; }
+  ::view-transition-new(mode-switch), ::view-transition-new(signature) { animation: hide-side var(--travel) linear reverse both; }
+  ::view-transition-old(cover-link) { animation: retract var(--dur-base) var(--ease-scene) both; }
+  ::view-transition-new(cover-link) { animation: retract var(--dur-base) ease-in var(--dur-fast) reverse both; }
+
+  ::view-transition-group(job),
+  ::view-transition-group(skills-list),
+  ::view-transition-group(results),
+  ::view-transition-group(case-a),
+  ::view-transition-group(case-b),
+  ::view-transition-group(case-c),
+  ::view-transition-group(contact-line) {
+    z-index: 1;
+    animation-duration: 0s;
+  }
+  ::view-transition-group(case-a), ::view-transition-group(case-b), ::view-transition-group(case-c) { z-index: 2; }
+  ::view-transition-image-pair(job), ::view-transition-image-pair(skills-list),
+  ::view-transition-image-pair(case-a), ::view-transition-image-pair(case-b),
+  ::view-transition-image-pair(case-c) {
+    background: var(--portfolio-blue);
+    transform-origin: 50% 0;
+    animation: press-sheet var(--dur-base) var(--turn) var(--delay) var(--direction) both;
+  }
+  ::view-transition-image-pair(case-a) { animation-delay: calc(var(--delay) + var(--stagger-letter)); }
+  ::view-transition-image-pair(skills-list), ::view-transition-image-pair(case-b) {
+    animation-delay: calc(var(--delay) + 2 * var(--stagger-letter));
+  }
+  ::view-transition-image-pair(case-c) { animation-delay: calc(var(--delay) + 3 * var(--stagger-letter)); }
+  ::view-transition-image-pair(results) {
+    animation: print-line var(--dur-base) var(--turn) var(--delay) var(--direction) both;
+  }
+  ::view-transition-image-pair(contact-line) {
+    animation: bind-sheet var(--dur-roll) var(--turn) calc(var(--delay) + 3 * var(--stagger-letter)) var(--direction) both;
+  }
+  ::view-transition-old(job), ::view-transition-new(job),
+  ::view-transition-old(skills-list), ::view-transition-new(skills-list),
+  ::view-transition-old(case-a), ::view-transition-new(case-a),
+  ::view-transition-old(case-b), ::view-transition-new(case-b),
+  ::view-transition-old(case-c), ::view-transition-new(case-c) {
+    background: var(--portfolio-paper);
+    animation: reveal-ink var(--dur-base) var(--ease-in-out) var(--direction) both;
+    animation-delay: inherit;
+  }
+  ::view-transition-old(results), ::view-transition-new(results),
+  ::view-transition-old(contact-line), ::view-transition-new(contact-line) { animation: none; }
+}
+@keyframes tilt-print {
+  45% { rotate: -6deg; translate: 0 6%; }
+  80% { rotate: 2deg; }
+}
+@keyframes tuck { to { scale: .6 0; opacity: 0; } }
+@keyframes flip-switch {
+  50% { transform: perspective(35rem) rotateX(90deg) scale(.8); }
+}
+@keyframes hide-side { 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes retract { to { translate: 110% 0; rotate: -8deg; opacity: 0; } }
+@keyframes press-sheet {
+  from { transform: perspective(70rem) rotateX(-90deg) scaleY(.02); }
+  to { transform: perspective(70rem) rotateX(0) scaleY(1); }
+}
+@keyframes reveal-ink { from { clip-path: inset(-1px 100% -1px 0); } to { clip-path: inset(-1px -10%); } }
+@keyframes print-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes bind-sheet { from { translate: 0 110%; } }
+

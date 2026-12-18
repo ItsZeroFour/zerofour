@@ -1,14 +1,20 @@
 import { getTranslations } from 'next-intl/server';
-import type { SiteContent } from '@/lib/content-types';
+import { Link } from '@/i18n/navigation';
+import type { Project, SiteContent } from '@/lib/content-types';
 import { Nameplate } from '@/components/hero/Nameplate';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import { QuestionMark } from './QuestionMark';
 import styles from './FAQ.module.css';
 
-export async function FAQ({ site }: { site: SiteContent }) {
+export async function FAQ({ site, projects }: { site: SiteContent; projects: Project[] }) {
   const t = await getTranslations('faq');
+  const gallery = await getTranslations('gallery.projects');
+  const examples = projects.filter(({ nda, slug }) =>
+    !nda && (slug === 'avgust-promo' || slug === 'ai-image-platform')
+  );
   const authored = site.faq?.filter(item => item.question.trim() && item.answer.trim());
-  const items = authored?.length ? authored : ['backend', 'accessibility', 'english', 'jobSearch'].map(key => ({
+  const topics = ['ownership', 'team', 'quality', 'accessibility', 'materials', 'english', 'role'];
+  const items = authored?.length ? authored : topics.map(key => ({
     id: key,
     question: t(`${key}.question`),
     answer: t(`${key}.answer`),
@@ -32,7 +38,14 @@ export async function FAQ({ site }: { site: SiteContent }) {
                 <span>{item.question}</span>
                 <span className={styles.symbol} aria-hidden="true" />
               </summary>
-              <p className={styles.answer}>{item.answer}</p>
+              <div className={styles.answer}>
+                <p>{item.answer}</p>
+                {item.id === 'materials' && examples.map(({ slug }) => (
+                  <Link key={slug} href={`/work/${slug}#implementation`}>
+                    {gallery(`${slug}.title`)} <ArrowIcon direction="up-right" />
+                  </Link>
+                ))}
+              </div>
             </details>
           ))}
         </div>

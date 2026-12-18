@@ -1,4 +1,5 @@
 .engineering {
+  scroll-margin-top: var(--header-h);
   --focus-ring: 2px solid var(--signal);
   margin: var(--space-m) calc(-1 * var(--edge)) 0;
   padding: var(--space-l) var(--edge);

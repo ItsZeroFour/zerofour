@@ -11,60 +11,76 @@
   "hero": {
     "clientsLabel": "Built for",
     "factsLabel": "In numbers",
-    "underTitle": "Inside the interface",
-    "underText": "See how the projects look and work, and the decisions behind their interfaces.",
+    "underTitle": "Engineering decisions",
+    "underText": "Each case covers my responsibilities, the technical decisions I made and how I checked the result.",
     "scrollHint": "Explore the projects",
-    "leadDefault": "I build React and Next.js interfaces, from document scanning to mini-games for 100,000 users. I handle complex flows and integrations."
+    "leadDefault": "Daniil Andreev, Frontend Engineer. I build React and TypeScript applications. Explore my browser passport scanner, Node.js APIs and live status updates over WebSocket.",
+    "cases": "Engineering cases"
   },
   "palette": {
+    "close": "Close menu",
     "skills": "Verified skills",
-    "title": "Command palette",
-    "placeholder": "Where to? Type or pick…",
-    "empty": "Nothing found. Try “work” or “telegram”.",
+    "title": "Site navigation",
+    "placeholder": "Find a section or contact",
+    "empty": "No matches. Try “work” or “email”.",
     "groupNav": "Navigate",
     "groupContact": "Get in touch",
     "groupSite": "Site",
     "work": "Work",
-    "top": "Back to the cover",
+    "top": "Back to top",
     "telegram": "Message on Telegram",
     "email": "Send an email",
     "copyEmail": "Copy email",
-    "copied": "Email copied",
+    "copied": "Address copied",
     "lang": "Перейти на русский",
     "hint": "Up/down — select · Enter — open · Esc — close",
-    "approach": "About me",
+    "approach": "How I build software",
     "about": "About me",
-    "contacts": "Contacts"
+    "contacts": "Contacts",
+    "experience": "Experience",
+    "habr": "Articles on Habr",
+    "brands": "Companies and brands",
+    "stack": "Tech stack"
   },
   "work": {
     "index": "01",
     "label": "Work",
     "title": "Work",
-    "intro": "Choose a project to see what I built.",
+    "intro": "Each case explains my technical decisions and my role on the team.",
     "client": "Client",
-    "role": "Role",
+    "role": "My role",
     "years": "Years",
-    "stack": "Stack",
+    "stack": "Technologies",
     "live": "Open site",
-    "repo": "Code",
-    "nda": "Under NDA — no links",
+    "repo": "Source code",
+    "nda": "Links withheld under NDA",
     "results": "Results",
     "more": "More of my work · {count}",
     "now": "now",
     "ndaShort": "NDA",
     "archive": "All projects",
     "selected": "Selected projects",
-    "inspect": "Explore the project",
+    "inspect": "View case study",
     "mapLabel": "Choose a project",
-    "downloadPortfolio": "Portfolio · PDF"
+    "downloadPortfolio": "Portfolio · PDF",
+    "brands": "My work for"
   },
   "approach": {
-    "index": "02",
-    "label": "Approach",
-    "title": "How I work",
-    "intro": "The projects tell the story best: what needed doing, what I built, and why I chose that approach.",
-    "mirror": "Type sort · mirrored",
-    "print": "Impression · 1:1"
+    "title": "How I build software",
+    "word": "Approach",
+    "next": "Next step — {step}",
+    "open": "Take apart",
+    "more": "Next",
+    "close": "Reassemble",
+    "case": "Passport scanner case study",
+    "define": "Define the problem",
+    "defineText": "How can someone apply for a loan without typing in their passport details? I started with the phone camera. Applicants needed to review the photo, retake it and correct any recognition errors before submitting the form.",
+    "plan": "Decide what runs where",
+    "planText": "The camera captures more than the guide shows. I calculate the crop in the browser and handle recognition through a Node.js API. That way, changing providers leaves the camera code untouched.",
+    "check": "Review the code",
+    "checkText": "I use Codex to trace calls and Claude Code to draft tests. I review each change and check for failure cases. For the scanner, I check the crop against the guide across video aspect ratios.",
+    "release": "After release",
+    "releaseText": "If the form stays empty, I trace the request. Did the server receive the file? What did the recognition service return? Once I find the cause, I write a regression test and verify the fix on a device."
   },
   "contacts": {
     "index": "04",
@@ -72,10 +88,11 @@
     "title": "Say hello",
     "top": "Back to top",
     "manualCopy": "Copy the selected address",
-    "lead": "Tell me about your team and the role. I can walk you through a project in the interview.",
+    "lead": "Tell me about the role and what your team is building. I can share code from a public project and explain the decisions behind it in an interview.",
     "email": "Send an email",
     "resume": "Résumé",
-    "colophon": "Built with Next.js and Payload · set in Science Gothic"
+    "colophon": "Built with Next.js and Payload · set in Science Gothic",
+    "habr": "Articles on Habr"
   },
   "profile": {
     "index": "02",
@@ -87,7 +104,7 @@
       "release": "Release",
       "play": "Play",
       "game": {
-        "hint": "Jump over bugs. Tap the computer or press Space.",
+        "hint": "Press Space or tap the computer screen to jump over a bug.",
         "ready": "Start",
         "running": "Jump",
         "paused": "Resume",
@@ -95,32 +112,38 @@
         "score": "Score",
         "best": "Best"
       },
-      "codeText": "I built interfaces with React and Next.js. On the backend I used Node.js for passport scanning and checked giveaway eligibility through the VK API.",
+      "codeText": "Our team chose Feature-Sliced Design for a university website. I built and tested the application forms and developed a low-vision version to meet GOST requirements.",
       "download": "Download résumé",
       "skills": "Skills"
     },
     "label": "About me",
-    "flip": "Flip the badge",
-    "back": "Show portrait",
-    "example": "For a loan application, I built a document scanner that runs in the browser. The camera takes a photo when the passport fits the frame. You can review it and retake it before submitting.",
+    "flip": "View tech stack",
+    "back": "Flip back",
     "title": "Daniil Andreev",
-    "intro": "I’m a frontend developer based in Moscow. I worked at New Narrative from July 2022 to October 2026.",
-    "body": "I was one of two frontend developers at the studio. I helped the team choose technologies and design the architecture. When needed, I also worked on Node.js backends and deployed projects to VPS servers.",
-    "focusLabel": "What interests me",
-    "focusText": "I enjoy work where the interface meets an integration: browser cameras, in-app sign-in, and live data.",
+    "intro": "I’m a frontend engineer based in Moscow. I worked at New Narrative from July 2022 to October 2026.",
+    "body": "I write TypeScript and build interfaces with React. I also work with Node.js. For a game in a retail app I handled sign-in, tracked attempts and issued prizes.",
+    "focusText": "How do you capture exactly the part of a passport someone sees inside the camera guide?",
     "teamLabel": "Working with the team",
-    "teamText": "I worked through layouts and user flows with designers, and agreed API contracts with backend developers.",
+    "teamText": "I worked with designers on the steps in the application flow. The backend developers and I agreed on data formats and how the API would report errors.",
     "resume": "View résumé",
     "experienceLabel": "Experience",
-    "experienceIntro": "At New Narrative, I worked as part of a team. We discussed solutions, reviewed each other’s code, and released projects after they had been checked on staging."
+    "experienceIntro": "We reviewed each other’s pull requests. The client tested changes on staging before release. After launch I investigated user reports and fixed bugs.",
+    "stack": "Stack",
+    "stackLabel": "Tech stack",
+    "layers": [
+      "Frontend",
+      "Backend",
+      "Testing",
+      "Tools"
+    ]
   },
   "project": {
     "back": "Back to projects",
-    "read": "Explore case",
+    "read": "Read the case study",
     "zoom": "Enlarge image",
-    "pan": "Swipe left or right",
+    "pan": "Drag to explore the image",
     "close": "Close image",
-    "overview": "About the project",
+    "overview": "The brief",
     "inside": "How it works",
     "flow": "Interface flow",
     "contribution": "My contribution",
@@ -139,20 +162,44 @@
     "howItWorks": "How it works"
   },
   "engineering": {
-    "kicker": "Inside the implementation",
-    "hint": "Select a diagram node",
+    "kicker": "How it works",
+    "hint": "Select a step in the diagram",
     "select": "Project implementation steps",
-    "edgeCase": "Edge case",
+    "edgeCase": "What to watch for",
     "verified": "Based on the project source"
+  },
+  "recruiter": {
+    "format": "Viewing mode",
+    "regular": "Standard",
+    "compact": "For recruiters",
+    "cases": "Cases",
+    "language": "English B2",
+    "experience": "Experience",
+    "tenure": "4 years, 60+ projects.",
+    "team": "One of two frontend engineers on a team of 5–8. I agreed on API contracts with backend engineers, reviewed code and fixed production issues.",
+    "results": "Projects and results",
+    "credit-applications": {
+      "metric": "2.1 s",
+      "label": "LCP in Lighthouse",
+      "text": "I built a browser-based passport scanner and cut LCP from 3.7 to 2.1 seconds with WebP and lazy loading."
+    },
+    "ai-image-platform": {
+      "metric": "10,000+",
+      "label": "users",
+      "text": "I built the queue interface. A teammate and I set up live status updates over WebSocket."
+    },
+    "retail-promo-game": {
+      "metric": "40,000",
+      "label": "sign-ups",
+      "text": "I built the game backend in Node.js and prevented duplicate prize claims on repeated requests."
+    }
   },
   "portrait": {
     "codePortrait": "Show portrait in code",
-    "photo": "Photo",
-    "code": "Code",
     "loan": "Loan applications",
     "shortMetric": "LCP · Loans",
     "contact": "Get in touch",
-    "proof": "I built a passport scanner that fills in loan applications and three mini-games for a campaign with {count} users.",
+    "proof": "I built a browser passport scanner for a lender. More than {count} people joined the August campaign featuring my mini-games.",
     "material": "Sculpture finish",
     "interact": "Drag or use the arrow keys to rotate the sculpture. Press to send a wave. Home resets the view.",
     "reset": "Reset view",
@@ -196,66 +243,66 @@
     "read": "View case",
     "select": "Select {title}",
     "projects": {
-      "avgust-promo": {
-        "title": "August film campaign",
-        "caption": "Built mini-games for the web and VK Mini App. The campaign reached over 100,000 users.",
-        "poster": "August"
-      },
-      "kind-appliance-repair": {
-        "title": "Kind Appliance Repair",
-        "caption": "Built the service website from scratch and added lead source tracking.",
-        "poster": "Kind"
-      },
       "credit-applications": {
         "title": "Loan applications",
-        "caption": "Built a passport scanner that fills in the form. Cut LCP from 3.7 to 2.1 seconds.",
-        "poster": "Fintech"
-      },
-      "retail-promo-game": {
-        "title": "Retail promo game",
-        "caption": "Enabled sign-in through the retail app. The game had 40,000 registrations.",
-        "poster": "Promo game"
+        "poster": "Fintech",
+        "caption": "I designed a browser-based passport scanner and cut LCP on the application page from 3.7 to 2.1 seconds."
       },
       "ai-image-platform": {
         "title": "AI image generation",
-        "caption": "Built a live queue and results view for a platform with over 10,000 users.",
-        "poster": "Imagine"
+        "poster": "Imagine",
+        "caption": "I integrated ComfyUI on the server and built the queue UI. A teammate and I implemented status updates over WebSocket."
+      },
+      "retail-promo-game": {
+        "title": "Retail promo game",
+        "poster": "Promo game",
+        "caption": "I built the Node.js backend for a game with 40,000 registrations and handled incidents and updates after launch."
       },
       "state-education-site": {
         "title": "University website",
-        "caption": "Built an accessible version for people with low vision, following GOST standards.",
-        "poster": "University"
+        "poster": "University",
+        "caption": "I helped the team choose the architecture and built the GOST-compliant low-vision version of the site myself."
+      },
+      "avgust-promo": {
+        "title": "August film campaign",
+        "poster": "August",
+        "caption": "I built three mini-games for the web and VK Mini App. Over 100,000 people took part in the campaign."
+      },
+      "kind-appliance-repair": {
+        "title": "Kind Appliance Repair",
+        "poster": "Kind",
+        "caption": "I added lead source tracking to repair requests and verified that a test booking reached the CRM."
       },
       "construction-sites": {
         "title": "Construction websites",
-        "caption": "Built and deployed two Next.js sites with server rendering and enquiry forms.",
-        "poster": "Construction"
-      },
-      "nordan": {
-        "title": "Nordan",
-        "caption": "Built the storefront for an outdoor clothing and footwear brand.",
-        "poster": "Nordan"
+        "poster": "Construction",
+        "caption": "I launched two Next.js sites with server rendering, enquiry forms and analytics."
       },
       "dashboard": {
         "title": "Event map",
-        "caption": "Built an interactive map with event filters and date sorting.",
-        "poster": "Events"
+        "poster": "Events",
+        "caption": "I built an event map in React with filters by event type and sorting by date."
       },
       "dvordyor": {
         "title": "DVOR / DYOR",
-        "caption": "Built a switch between budget and premium car catalogues.",
-        "poster": "DVOR/DYOR"
+        "poster": "DVOR/DYOR",
+        "caption": "I brought two vehicle catalogs together on one site and built a savings calculator for buyers."
+      },
+      "nordan": {
+        "title": "Nordan",
+        "poster": "Nordan",
+        "caption": "I built a responsive catalog using only HTML, CSS and JavaScript, as the project required."
       },
       "jobmaster": {
         "title": "Jobmaster",
-        "caption": "Designed the journey from choosing a plan to submitting a hiring request.",
-        "poster": "Jobmaster"
+        "poster": "Jobmaster",
+        "caption": "I designed a page where employers can compare recruitment plans and request a consultation."
       }
     }
   },
   "notFound": {
     "title": "Page not found",
-    "description": "The address may have changed. You can find my work and contact details on the homepage.",
+    "description": "Check the address or choose a section.",
     "navigation": "Continue browsing",
     "home": "Go home",
     "work": "See the work",
@@ -274,58 +321,42 @@
     "title": "Questions and answers",
     "next": "Open the next question",
     "ask": "Ask a question",
-    "role": {
-      "question": "What do you do?",
-      "answer": "I build interfaces with React and Next.js. I especially enjoy complex frontend problems where the solution still needs to be found."
+    "ownership": {
+      "question": "What work have you handled independently?",
+      "answer": "For a loan service I designed the browser passport scanner, wrote the Node.js API and integrated document recognition and Mobile ID sign-in. I later moved the website, backend and Strapi admin panel to Yandex Cloud."
     },
-    "experience": {
-      "question": "What experience do you have?",
-      "answer": "I worked at New Narrative from July 2022 to October 2026. I was one of two frontend developers at the studio, helping the team choose technologies and design the architecture."
-    },
-    "stack": {
-      "question": "What technologies do you work with?",
-      "answer": "My main stack is React, TypeScript and Next.js. When needed, I also work on Node.js backends and deploy projects to VPS servers."
-    },
-    "materials": {
-      "question": "Where can I see the projects and source code?",
-      "answer": "Choose a project in the Work section and open its case study. Available materials and links are collected there. For projects under NDA, I only share information approved for publication."
-    },
-    "backend": {
-      "question": "What have you built on the backend?",
-      "answer": "I built an API for passport scanning, giveaway checks through the VK API, and data delivery through ActiveMQ. I wrote the Node.js backend for those tasks."
-    },
-    "tooling": {
-      "question": "Do you work with Webpack and Babel?",
-      "answer": "Vite is my primary build tool. I am familiar with Webpack and Babel and can adapt to the team’s tooling when needed."
-    },
-    "ai": {
-      "question": "How do you use AI tools?",
-      "answer": "I use Codex and Claude Code to understand unfamiliar code, find bugs, write tests, and replace outdated libraries. I check the results myself and bring the changes to my teammates for review."
+    "team": {
+      "question": "How did your team divide responsibilities?",
+      "answer": "I was one of two frontend engineers at the studio. The team made architectural decisions together. For an image generation service I owned the queue UI and the server integration with ComfyUI. A teammate and I implemented WebSocket updates together."
     },
     "quality": {
-      "question": "How do you approach testing and code quality?",
-      "answer": "I test forms, user flows, and error handling with Jest, React Testing Library, and Playwright. On the team, I worked through pull requests and took part in code review."
+      "question": "What kinds of tests do you write?",
+      "answer": "I use Jest and React Testing Library for components. In Playwright I test the whole flow in a browser. If the server rejects an application, for instance, the form should explain why and let the applicant correct the details."
     },
     "accessibility": {
-      "question": "What is your accessibility experience?",
-      "answer": "I independently built a version of an educational institution’s website for visually impaired users to meet GOST requirements. I pay attention to contrast, keyboard navigation, alt text, and semantics."
+      "question": "How do you assess accessibility?",
+      "answer": "I built a low-vision version of a university website to meet Russian GOST requirements. I checked text contrast and keyboard navigation through forms and added descriptions for images."
+    },
+    "materials": {
+      "question": "Where can I review your code?",
+      "answer": "These case studies link to the code on GitHub. You can review VK sign-in and task verification or see how I handle photo uploads for image generation. I keep code covered by NDAs private."
     },
     "english": {
-      "question": "What is your English level?",
-      "answer": "My English is B2. I read documentation and correspond in English. My spoken English is suitable for work, and I am ready for an interview in English."
+      "question": "Can you work in English?",
+      "answer": "My English is at B2 level. I read documentation, write to colleagues and can take a technical interview in English."
     },
-    "jobSearch": {
-      "question": "Why are you looking for a new role?",
-      "answer": "The studio I worked for has closed. I am looking for a permanent role on a product team."
+    "role": {
+      "question": "What role are you looking for?",
+      "answer": "Since New Narrative closed, I’ve been looking for a permanent frontend engineering role on a product team. I want to design and ship features and investigate problems that surface once people start using them."
     }
   },
   "recommendations": {
     "alexander": "Alexander",
     "alexanderRole": "Technical Director, New Narrative",
-    "intro": "We worked together at the studio. Alexander can tell you how I worked with the team and took features through to release.",
-    "request": "Request contact details",
+    "intro": "We worked together for four years. Alexander can describe the decisions I made independently and how the team prepared each release.",
+    "request": "Request Alexander’s contact details",
     "draft": "Message to Daniil",
-    "message": "Hi Daniil, I’d like to learn more about your work at New Narrative. Could you put me in touch with Alexander for a reference?",
+    "message": "Hi Daniil, we’d like to ask Alexander about your work at New Narrative. Could you put us in touch?",
     "subject": "Reference from New Narrative",
     "close": "Close draft",
     "email": "Email",
@@ -343,7 +374,7 @@
   "verifiedSkills": {
     "label": "Verified skills",
     "title": "Skills",
-    "description": "Theory certificates",
+    "description": "Theory exam results",
     "next": "Next disk",
     "previous": "Previous disk",
     "issuer": "National IT Competency Assessment System · Ministry of Digital Development of Russia",

@@ -1,125 +1,23 @@
 import 'server-only';
+import type { Locale } from '@/i18n/routing';
 import type { Project } from './content-types';
+import cases from './cases.json';
 
-// Only translate unchanged Russian copy returned by Payload’s locale fallback.
-const translations: Record<string, Map<string, string>> = {
-  'kind-appliance-repair': new Map([
-    ['С нуля разработал frontend сайта для американской службы ремонта техники: страницы, адаптивная вёрстка, формы, подготовка к аналитике и CRM; затем поддержка сайта — виджет отзывов на первом экране, тексты в шаблонах, передача источника заявки и реальные отзывы Google',
-      'Built a responsive site from scratch for a US appliance repair company and prepared its forms for analytics and CRM integration. Later updated the page templates, added lead source tracking and featured Google reviews above the fold.'],
-    ['Разработать frontend сайта с нуля для американского бизнеса по ремонту техники: адаптивность, CTA, формы, подготовка к аналитике и CRM. Позже - поддержка без нарушения существующих интеграций и SEO',
-      'Build a responsive frontend with clear calls to action and forms ready for analytics and CRM integration. Keep existing integrations and SEO intact during subsequent updates.'],
-    ['Адаптивный сайт с услугами, сервисными страницами, формами и отзывами Google; выполнены доработки по ТЗ, тестовая заявка доходит в CRM, интеграции и SEO сохранены',
-      'The responsive site includes individual service pages, enquiry forms and Google reviews. A test enquiry reached the CRM, and the updates preserved existing integrations and SEO.'],
-    ['Разработал frontend сайта с нуля по ТЗ для американского бизнеса: Home, Services, отдельные страницы услуг, Residential, Commercial, Service Areas, About, Reviews, FAQ, Contact',
-      'Built the frontend from the client’s brief, including the home page, service directory, individual services, residential and commercial pages, service areas, company information, reviews, FAQ and contact page.'],
-    ['Сверстал адаптивные интерфейсы под desktop, tablet и mobile, включая заметные CTA «Call Now», «Request Service», «Book a Service»',
-      'Adapted layouts for desktop, tablet and mobile, keeping “Call Now”, “Request Service” and “Book a Service” easy to find.'],
-    ['Реализовал формы заявки с полями Name, Phone, Email, Appliance type, Brand, Problem description, ZIP / Location, Preferred appointment time',
-      'Built forms that collect contact details, appliance type and brand, a description of the problem, ZIP code or location, and a preferred appointment time.'],
-    ['Подготовил формы к дальнейшей интеграции с CRM, API, webhook, Zapier/Make и системами бронирования.',
-      'Prepared the forms for integration with a CRM, APIs, webhooks, Zapier, Make and booking systems.'],
-    ['Подготовил SEO-базу: SEO title/description, H1/H2, SEO-friendly URLs, alt-тексты, внутреннюю перелинковку, sitemap, robots.txt, Schema Markup',
-      'Set up page titles, meta descriptions, H1 and H2 headings, readable URLs, image alt text, internal links, a sitemap, robots.txt and structured data.'],
-    ['Подключил реальные отзывы Google через Trustindex с возможностью скрыть конкретный отзыв в админке',
-      'Integrated Google reviews through Trustindex and let admins hide individual reviews.'],
-    ['Пользователь приходит с рекламы на главную или страницу услуги',
-      'An ad leads to the home page or a service page'],
-    ['Видит заголовок, описание услуги, кнопки «Call» и «Book online», под ними — виджет отзывов Google (рейтинг, карточки, «Write a review»). Ниже — значки преимуществ',
-      'Visitors see the service description and “Call” and “Book online” buttons. Below them, a Google reviews widget shows the rating, reviews and a “Write a review” link, followed by icons highlighting service benefits.'],
-    ['Пользователь нажимает «Book online»',
-      'The visitor selects “Book online”'],
-    ['Открывается форма с полями Name, Phone, ZIP, Appliance, Urgency, Preferred time. Поля валидируются, заявка уходит в CRM с контекстом (страница, прибор, UTM)',
-      'The form asks for a name, phone number, ZIP code, appliance, urgency and preferred time. After validation, the CRM receives the request along with the source page, appliance and UTM parameters.'],
-    ['Пользователь открывает сайт на телефоне',
-      'The visitor opens the site on a phone'],
-    ['Виджет и форма адаптируются под ширину экрана, снизу фиксированы кнопки «Call» и «Book now», не перекрывающие контент',
-      'The widget and form fit the screen. “Call” and “Book now” stay at the bottom without covering the content.'],
-    ['Пользователь нажимает «Read reviews» в виджете',
-      'The visitor selects “Read reviews”'],
-    ['Переход к якорю #reviews — расширенному блоку отзывов на странице',
-      'The page scrolls to the full reviews section at #reviews.'],
-  ]),
-  'nordan': new Map([
-    ['Магазин для бренда Nordan с позициями одежды',
-      'An online store for Nordan’s clothing range.'],
-    ['Реализовать разработку Frontend части без использования фреимворков (на чистом HTML, CSS, JS)',
-      'Build the storefront in plain HTML, CSS and JavaScript without a framework.'],
-    ['Frontend часть приложения',
-      'Built the storefront frontend.'],
-    ['Адаптивная верстка',
-      'Adapted the layout for different screen sizes.'],
-    ['Оптимизация производительности и SEO оптимизация',
-      'Improved performance and search visibility.'],
-  ]),
-  'dashboard': new Map([
-    ['Дашборд с интерактивной картой, графиками, статистикой и др.',
-      'A dashboard with an interactive map, charts and statistics.'],
-    ['Разработка Frontend-части интерактивной карты с сортировкой по дате, выбору типа мероприятия и тд.',
-      'Built an interactive map with date sorting and event type filters.'],
-    ['Разработка Frontend-части с графиками разного типа сложности',
-      'Implemented charts ranging from simple to complex.'],
-  ]),
-  'dvordyor': new Map([
-    ['Импорт автомобилей из Азии и Европы под ключ. Один бренд — два мира: доступная мечта DVOR и премиум DYOR',
-      'A full-service car importer sourcing vehicles from Asia and Europe. DVOR offers affordable cars and DYOR focuses on premium models.'],
-    ['Разработка переключения между двумя состояниями сайта (Бюджетные варианты авто и премиум сегмент)',
-      'Built a switch between the budget and premium catalogues.'],
-    ['Чат-бот, встроенный в сайт',
-      'Embedded a chatbot in the site.'],
-    ['Калькулятор, сколько времени понадобится накопить на автомобиль',
-      'Built a calculator that estimates how long it will take to save for a car.'],
-    ['Страница контакты, форма заявки',
-      'Created the contact page and enquiry form.'],
-  ]),
-  'jobmaster': new Map([
-    ['Сайт посвящён компании, предоставляющей услуги профессионального подбора персонала для бизнеса, с акцентом на современные методы, гибкие тарифы и индивидуальный подход. Он содержит информацию об услугах, преимуществах, проектах, отзывы клиентов и контакты для связи',
-      'A recruitment agency website where employers can explore hiring services, compare flexible plans, review past projects, read client testimonials and contact the team.'],
-    ['Сверстать адаптивный лендинг по текстовому контенту без готового дизайна и ассетов; часть изображений - заглушки, форма должна быть готова к интеграции с бэкендом',
-      'Build a responsive landing page from copy alone, with no design files or visual assets. Use placeholder images where needed and prepare the form for backend integration.'],
-    ['Разбил страницу на семантические секции и переиспользуемые компоненты, сделал mobile-first адаптивную вёрстку и добавил клиентскую валидацию формы - так проще поддерживать и масштабировать',
-      'Split the page into semantic sections and reusable components, built the responsive layout mobile first and added client-side validation to make the site easier to maintain and extend.'],
-    ['Адаптивный лендинг с навигацией, тарифами, отзывами, статистикой и формой заявки; готов к подключению реальных изображений и API',
-      'Delivered a responsive landing page with navigation, pricing, testimonials, statistics and an enquiry form, ready for final images and API integration.'],
-    ['Проанализировал контент сайта и спроектировал структуру страницы: хедер с навигацией, hero-блок, секции услуг, преимуществ, тарифов, проектов, отзывов и формы заявки',
-      'Organised the supplied copy into a header with navigation, a hero section, services, benefits, plans, projects, testimonials and an enquiry form.'],
-    ['Сверстал адаптивный интерфейс с переиспользуемыми UI-компонентами — карточками тарифов, блоками статистики, отзывами, кнопками и формой обратной связи',
-      'Built reusable components for pricing cards, statistics, testimonials, buttons and the contact form.'],
-    ['Настроил интерактивность и базовую валидацию формы заявки, проверил адаптивность и кроссбраузерное отображение ключевых секций',
-      'Added form interactions and basic validation, then tested the main sections across browsers and screen sizes.'],
-    ['Пользователь открывает сайт',
-      'An employer opens the site'],
-    ['Видит заголовок «Подбор персонала, который работает на ваш успех», блок доверия (143+ работодателей), краткое описание услуг и CTA-кнопки «Оставить заявку» / «Связаться». Навигация закреплена сверху',
-      'The headline “Recruitment that works for your success” appears alongside a figure of 143+ employers, a service summary and two actions, “Send a request” and “Contact us”. Navigation stays at the top.'],
-    ['Пользователь хочет понять, кому доверяет',
-      'The employer checks the agency’s experience'],
-    ['Просматривает блок «Мы такие», описание экспертизы, статистику (1200+ кандидатов, 150+ клиентов, 240+ вакансий, 3 филиала) и преимущества: бонусы, карьерный рост, гибкий график, признание',
-      'The introduction covers the team’s expertise, reach (1,200+ candidates, 150+ clients, 240+ vacancies and three branches) and benefits such as bonuses, career growth, flexible hours and recognition.'],
-    ['Пользователь сравнивает условия',
-      'The employer compares plans'],
-    ['Видит карточки Basic и Pro с перечнем услуг (рекрутинг, орг. структура, мотивация, адаптация, тестирование); может выбрать тариф и перейти к заявке',
-      'The Basic and Pro cards list services such as recruitment, organisational design, incentives, onboarding and assessment. The employer can choose a plan and proceed to the form.'],
-    ['Пользователь готов оставить контакт',
-      'The employer submits an enquiry'],
-    ['Заполняет поля E-mail / контактные данные, проходит клиентскую валидацию, нажимает «Отправить»; видит состояние загрузки и сообщение об успехе или ошибке',
-      'The employer enters an email address and contact details. After client-side validation, selecting “Send” displays a loading state followed by a confirmation or error message.'],
-  ]),
-};
+// The curated case studies and the downloadable portfolio share one editorial order.
+export const projectOrder = Object.keys(cases);
 
-export function englishCase(project: Project): Project {
-  const entries = translations[project.slug];
-  if (!Object.hasOwn(translations, project.slug)) return project;
-  const translate = (text: string) => entries.get(text) ?? text;
+export function caseCopy(project: Project, locale: Locale): Project {
+  const { slug } = project;
+  if (!Object.hasOwn(cases, slug)) return project;
+  const copy = cases[slug as keyof typeof cases][locale];
   return {
     ...project,
-    summary: translate(project.summary),
-    challenge: project.challenge && translate(project.challenge),
-    decision: project.decision && translate(project.decision),
-    outcome: project.outcome && translate(project.outcome),
-    highlights: project.highlights?.map(row => ({ ...row, text: translate(row.text) })) ?? project.highlights,
-    stages: project.stages?.map(row => ({
-      ...row,
-      title: translate(row.title),
-      text: row.text && translate(row.text),
-    })) ?? project.stages,
+    summary: copy.summary,
+    highlights: copy.highlights.map(text => ({ text })),
+    challenge: null,
+    decision: null,
+    outcome: null,
+    stages: null,
+    detail: 'heading' in copy ? { heading: copy.heading, text: copy.detail } : null,
   };
 }

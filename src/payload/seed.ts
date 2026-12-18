@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Payload } from 'payload';
+import contacts from '../lib/contacts.json';
 import ruMessages from '../../messages/ru.json';
 import enMessages from '../../messages/en.json';
 
@@ -212,18 +213,17 @@ export async function seed(payload: Payload) {
     locale: 'ru',
     data: {
       name: 'Даниил Андреев',
-      role: 'Frontend-разработчик',
+      role: 'Frontend Engineer',
       lead: ruMessages.hero.leadDefault,
-      cta: 'Смотреть работы',
-      clients: 'Яндекс · Кинопоиск · Фонд кино',
+      cta: ruMessages.hero.cases,
+      clients: 'Яндекс · Кинопоиск · Фонд кино · Т-Банк',
       ...(portraitId ? { portrait: portraitId as number } : {}),
       portraitCaption: 'Рис. 01 — автор, в рабочем костюме',
       index: '№ 04 — Фронтенд',
       edition: 'Издание 2026 · RU',
       city: 'Москва · UTC+3',
       location: 'Москва · UTC+3 · удалённо или офис',
-      openToWork: true,
-      statusText: 'Открыт к предложениям',
+      openToWork: false,
       facts: [
         { value: '4 года', label: 'коммерческой разработки' },
         { value: '60+', label: 'проектов в команде' },
@@ -231,9 +231,9 @@ export async function seed(payload: Payload) {
         { value: '3,7 → 2,1 с', label: 'LCP после моей оптимизации' },
       ],
       telegram: 'zeroandreev',
-      email: 'itszerofourx@gmail.com',
-      seoTitle: 'Даниил Андреев — Frontend-разработчик · ZeroFour',
-      seoDescription: 'Фронтенд на React и Next.js для продуктов с живой аудиторией: от сканера паспорта до мини-игр на 100 000 человек.',
+      email: contacts.email,
+      seoTitle: 'Даниил Андреев — Frontend Engineer · ZeroFour',
+      seoDescription: ruMessages.hero.leadDefault,
     },
   });
   const siteRu = await payload.findGlobal({ slug: 'site', locale: 'ru' });
@@ -242,16 +242,15 @@ export async function seed(payload: Payload) {
     locale: 'en',
     data: {
       name: 'Daniil Andreev',
-      role: 'Frontend Developer',
+      role: 'Frontend Engineer',
       lead: enMessages.hero.leadDefault,
-      cta: 'See the work',
-      clients: 'Yandex · Kinopoisk · Russian Cinema Fund',
+      cta: enMessages.hero.cases,
+      clients: 'Yandex · Kinopoisk · Russian Cinema Fund · T-Bank',
       portraitCaption: 'Fig. 01 — the author, in work attire',
       index: 'No. 04 — Frontend',
       edition: '2026 Edition · EN',
       city: 'Moscow · UTC+3',
       location: 'Moscow · UTC+3 · remote or on-site',
-      statusText: 'Open to offers',
       facts: ((siteRu.facts ?? []) as { id?: string }[]).map((row, i) => ({
         id: row.id,
         ...[
@@ -261,8 +260,8 @@ export async function seed(payload: Payload) {
           { value: '3.7 → 2.1 s', label: 'LCP after my optimisation' },
         ][i],
       })),
-      seoTitle: 'Daniil Andreev — Frontend Developer · ZeroFour',
-      seoDescription: 'React and Next.js frontends for products with a real audience: from a passport scanner to mini-games played by 100,000 people.',
+      seoTitle: 'Daniil Andreev — Frontend Engineer · ZeroFour',
+      seoDescription: enMessages.hero.leadDefault,
     },
   });
   log.push('site: ru+en');
