@@ -76,11 +76,12 @@
 .stack [data-shell="git"] { --tint: hue-rotate(284deg) saturate(1.25); }
 .stack [data-shell="api"] { --tint: hue-rotate(91deg); }
 .stack [data-shell="linux"] { --tint: hue-rotate(215deg); }
-.back { rotate: 15deg; translate: 6% -5%; filter: brightness(.68); }
-.middle { rotate: 4deg; translate: 4% -2%; filter: brightness(.81); }
+.hidden { transform: translate(7%,-6%) rotate(18deg) scale(.86); opacity: 0; }
+.back { z-index: 2; transform: translate(6%,-5%) rotate(15deg); filter: brightness(.68); }
+.middle { z-index: 3; transform: translate(4%,-2%) rotate(4deg); filter: brightness(.81); }
 .front {
-  rotate: -9deg;
-  translate: -3% 3%;
+  z-index: 4;
+  transform: translate(-3%,3%) rotate(-9deg);
 }
 .front img { filter: var(--tint, brightness(1)) drop-shadow(0 1.1cqi 1.8cqi rgb(0 10 69 / 45%)); }
 .label {
@@ -118,6 +119,7 @@
   font: 500 3.65cqi/1.2 var(--font-mono);
 }
 .seal {
+  transition: opacity var(--dur-fast);
   position: absolute;
   width: 26%;
   top: 22%;
@@ -127,6 +129,7 @@
   filter: drop-shadow(0 .6cqi .3cqi rgb(0 0 0 / 25%));
 }
 .list { grid-area: list; }
+.stack > :not(.front) .seal { opacity: 0; }
 .list li {
   border-top: 1px solid rgb(255 255 255 / 40%);
   display: flex;
@@ -223,7 +226,7 @@
   .list a:hover { text-decoration: underline; text-underline-offset: .2em; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .front { transform: translateX(calc(var(--drag, 0) * 100%)) rotate(calc(var(--drag, 0) * 40deg)); }
-  .section[data-visible] .middle, .section[data-visible] .back { animation: fan var(--dur-slow) var(--ease-out); }
-  @keyframes fan { from { rotate: -9deg; translate: -3% 3%; } }
+  .front { translate: calc(var(--drag, 0) * 100%) 0; rotate: calc(var(--drag, 0) * 40deg); }
+  .stack > span { transition: transform calc(var(--dur-base) + var(--dur-fast)) var(--ease-scene), opacity var(--dur-dialog); }
+  .section:not([data-visible]) .stack > span { transform: translate(-3%,3%) rotate(-9deg); }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { flushSync } from 'react-dom';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
@@ -30,6 +31,20 @@ export function WorkGallery({ projects, pdf }: { projects: Entry[]; pdf: string 
   const count = projects.length;
   const index = selected % count;
   const active = projects[index];
+  const distance = (i: number) => (i - index + count + Math.floor(count / 2)) % count - Math.floor(count / 2);
+  const cover = (i: number) => `poster-${distance(i) + 2}`;
+  function changeLayout(toList: boolean) {
+    if (list === toList) return;
+    if (!document.startViewTransition || !CSS.supports('selector(:active-view-transition-type(index))') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setList(toList);
+      return;
+    }
+    document.startViewTransition({
+      types: [toList ? 'index' : 'posters'],
+      update: () => flushSync(() => setList(toList)),
+    });
+  }
   const step = (by: number) => setIndex(i => (i + by + count) % count);
 
   function endDrag(event: PointerEvent<HTMLDivElement>) {
@@ -106,12 +121,11 @@ export function WorkGallery({ projects, pdf }: { projects: Entry[]; pdf: string 
             }
           }}>
           {projects.map((project, i) => {
-            const half = Math.floor(count / 2);
-            const offset = (i - index + count + half) % count - half;
+            const offset = distance(i);
             if (Math.abs(offset) > 3) return null;
             return (
               <div key={project.slug} className={styles.slot}
-                style={{ '--offset': offset, zIndex: 4 - Math.abs(offset) } as CSSProperties}
+                style={{ '--offset': offset, '--cover': cover(i), zIndex: 4 - Math.abs(offset) } as CSSProperties}
                 inert={Math.abs(offset) > 2}>
                 <Poster project={project} />
                 {offset === 0
@@ -133,12 +147,12 @@ export function WorkGallery({ projects, pdf }: { projects: Entry[]; pdf: string 
         <Link className={styles.open} href={`/work/${active.slug}`}>{t('read')} <ArrowIcon direction="up-right" /></Link>
       </>}
       <div className={styles.mode} role="group" aria-label={t('mode')}>
-        <button type="button" aria-pressed={!list} onClick={() => setList(false)}>
+        <button type="button" aria-pressed={!list} onClick={() => changeLayout(false)}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M7 3h10v18H7zM4 5 1 6l2 13h1M20 5l3 1-2 13h-1" />
           </svg>{t('posters')}
         </button>
-        <button type="button" aria-pressed={list} onClick={() => setList(true)}>
+        <button type="button" aria-pressed={list} onClick={() => changeLayout(true)}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14" />
           </svg>{t('list')}
@@ -147,7 +161,7 @@ export function WorkGallery({ projects, pdf }: { projects: Entry[]; pdf: string 
       <a className={styles.pdf} href={pdf} download>{work('downloadPortfolio')} <ArrowIcon direction="down" /></a>
       <ol className={styles.archive} id="archive" aria-label={work('archive')}>
         {projects.map((p, i) => (
-          <li key={p.slug}>
+          <li key={p.slug} style={{ '--cover': cover(i) } as CSSProperties}>
             <Link href={`/work/${p.slug}`} prefetch={false}>
               <span>{number(i + 1)}</span>
               {p.image ? <Image alt="" src={p.image} width={55} height={69} unoptimized /> : <span />}

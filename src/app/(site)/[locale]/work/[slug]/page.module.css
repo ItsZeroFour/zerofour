@@ -119,6 +119,23 @@
   box-shadow: .2em .6em .8em #19161440;
 }
 .disc img { width: 100%; height: auto; border-radius: inherit; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { view-timeline-name: --record; }
+    .disc img {
+      animation: spin linear both;
+      animation-timeline: --record;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes spin { to { rotate: 145deg; } }
+    .metrics dd, .row h2 {
+      animation: print linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes print { from { clip-path: inset(0 0 95%); translate: 0 .4em; } to { clip-path: inset(-10%); translate: 0 0; } }
+  }
+}
 .stamp {
   position: absolute;
   width: 11%;

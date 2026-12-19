@@ -161,11 +161,16 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .flight[data-ready][data-flown] { animation: fly var(--dur-slow) var(--ease-scene); }
+  .flight[data-ready][data-flown] .trail path { animation: trace var(--dur-scene) var(--ease-scene); }
+  @keyframes trace { from { stroke-dashoffset: 190; clip-path: inset(0 100% 0 0); } to { stroke-dashoffset: 0; clip-path: inset(0); } }
+  .section:has(.email button:active) .flight { translate: 4% -6%; }
+  .flight { transition: translate var(--dur-base) var(--ease-scene); }
   .flight img, .link svg, .telegram > svg { transition: transform var(--dur-base) var(--ease-out); }
   .telegram:active img { transform: translate(7%, -8%) scale(.94); }
 }
 @keyframes fly {
-  from { opacity: 0; transform: translate(-32%, 24%) rotate(9deg) scale(.8); }
+  from { opacity: 0; transform: translate(-76%, 43%) rotate(18deg) scale(.48); }
+  65% { transform: translate(2%, -3%) rotate(-5deg) scale(1.04); }
   60% { opacity: 1; }
 }
 .email a, .link, .telegram, .email button {

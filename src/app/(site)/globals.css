@@ -14,12 +14,50 @@ html {
   color-scheme: light;
 }
 
-::view-transition-old(.page-exit) { animation: page-out var(--dur-fast) var(--ease-out) both; }
-::view-transition-new(.page-enter) { animation: page-in var(--dur-base) var(--ease-scene) both; }
+#main { timeline-scope: --scanner; }
+
+:root:not(:active-view-transition-type(fold, unfold)) {
+  &::view-transition-old(.page-exit) { animation: page-out var(--dur-base) var(--ease-fold) both; }
+  &::view-transition-new(.page-enter) { animation: page-in calc(var(--dur-base) + var(--dur-fast)) var(--ease-assemble) both; }
+}
+:root:active-view-transition-type(index, posters) {
+  --vt-layout: gallery-layout;
+  --vt-download: gallery-download;
+  --vt-poster: cover;
+  #work-title { view-transition-name: archive-heading; }
+  #work { view-transition-name: work-sheet; }
+  &::view-transition-group(*) {
+    animation-duration: calc(var(--dur-base) + var(--dur-fast));
+    animation-timing-function: var(--ease-assemble);
+  }
+  &::view-transition-group(.cover) { z-index: 3; }
+  &::view-transition-group(work-sheet) { background: var(--portfolio-blue); }
+  &::view-transition-old(work-sheet) { animation: archive-out var(--dur-fast) var(--ease-press) both; }
+  &::view-transition-old(archive-heading) { display: none; }
+  &::view-transition-new(archive-heading) {
+    animation: none;
+    height: 100%;
+    object-fit: fill;
+  }
+  &::view-transition-group(poster-1), &::view-transition-group(poster-3) { animation-delay: var(--stagger-letter); }
+  &::view-transition-group(poster-2) { animation-delay: var(--stagger-item); z-index: 4; }
+  &::view-transition-image-pair(.cover) { animation: turn-print calc(var(--dur-base) + var(--dur-fast)) var(--ease-in-out); }
+  &::view-transition-new(work-sheet) { animation: develop-index var(--dur-base) var(--ease-scene) var(--dur-fast) both; }
+}
+@keyframes turn-print {
+  50% { transform: perspective(55rem) rotateY(-36deg) rotateZ(9deg) translateY(-12%); }
+}
+@keyframes archive-out { to { opacity: 0; } }
+@keyframes develop-index { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 body > header { view-transition-name: site-header; }
 ::view-transition-group(site-header) { animation: none; z-index: var(--z-header); }
-@keyframes page-out { to { opacity: 0; translate: 0 calc(-1 * var(--space-s)); } }
-@keyframes page-in { from { opacity: 0; translate: 0 var(--space-l); } to { opacity: 1; translate: 0; } }
+@keyframes page-out {
+  to { translate: -12vw 0; opacity: .35; }
+}
+@keyframes page-in {
+  from { clip-path: polygon(125% 0,125% 0,100% 100%,100% 100%); translate: 8vw 0; }
+  to { clip-path: polygon(0 0,125% 0,100% 100%,-25% 100%); translate: 0 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }

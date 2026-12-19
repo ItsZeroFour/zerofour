@@ -168,6 +168,12 @@
   grid-template-rows: auto auto;
 }
 .archive { grid-area: archive; scroll-margin-top: var(--header-h); }
+:global(:root:active-view-transition-type(index, posters)) .gallery :is(.slot:not([inert]), .archive img) {
+  view-transition-name: var(--cover);
+  view-transition-class: var(--vt-poster);
+}
+:global(:root:active-view-transition-type(index, posters)) .mode { view-transition-name: var(--vt-layout); }
+:global(:root:active-view-transition-type(index, posters)) .pdf { view-transition-name: var(--vt-download); }
 .gallery:not([data-list]) .archive { display: none; }
 .archive a {
   display: grid;

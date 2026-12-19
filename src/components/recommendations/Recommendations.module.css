@@ -48,6 +48,15 @@
 }
 .phone > * { pointer-events: none; }
 .phone:active { scale: .96; }
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-visible] .phone { animation: call var(--dur-slow) var(--ease-scene); }
+  @keyframes call {
+    from { transform: perspective(60rem) rotateY(-68deg) translateY(18%); }
+    55% { transform: rotate(4deg); }
+    68%, 86% { transform: rotate(-3deg); }
+    76%, 93% { transform: rotate(2deg); }
+  }
+}
 .scene[data-open] .phone { rotate: -6deg; }
 .lcd {
   position: absolute;

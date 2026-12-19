@@ -19,6 +19,7 @@ export function SkillDisks({ items, children }: { items: Certificate[]; children
   const t = useTranslations('verifiedSkills');
   const section = useRef<HTMLElement>(null);
   const front = useRef<HTMLSpanElement>(null);
+  const outgoing = useRef<Animation | null>(null);
   const drag = useRef({ x: 0, width: 0, swiped: false });
   const [selected, setSelected] = useState(0);
   const current = items[selected];
@@ -27,15 +28,18 @@ export function SkillDisks({ items, children }: { items: Certificate[]; children
     if (index === selected) return;
     setSelected(index);
     const disk = front.current!;
+    outgoing.current?.cancel();
     const css = getComputedStyle(disk);
-    const duration = cssMilliseconds(css.getPropertyValue('--dur-base'));
+    const duration = cssMilliseconds(css.getPropertyValue('--dur-base')) + cssMilliseconds(css.getPropertyValue('--dur-fast'));
     if (!duration) return;
+    const start = css.transform;
     disk.getAnimations().forEach(animation => animation.cancel());
-    disk.animate([
-      { transform: `translate(${direction * 11}%, -6%) rotate(${direction * 13}deg) scale(.84)` },
-      { transform: 'translate(-1%, 0) rotate(-1deg) scale(1.035)', offset: .66 },
-      { transform: 'none' },
-    ], { duration, easing: css.getPropertyValue('--ease-scene') });
+    outgoing.current = disk.animate([
+      { transform: start, zIndex: 5, opacity: 1, easing: css.getPropertyValue('--ease-in-out') },
+      { transform: `perspective(70rem) translate(${-direction * 49}%, -14%) rotateY(${direction * 48}deg) rotate(${-direction * 21}deg) scale(.86)`, zIndex: 5, opacity: 1, offset: .46 },
+      { zIndex: 1, offset: .47, easing: css.getPropertyValue('--ease-scene') },
+      { transform: 'translate(6%,-5%) rotate(15deg) scale(.86)', zIndex: 1, opacity: 0 },
+    ], { duration });
   }
 
   const step = (delta: number) => select((selected + delta + items.length) % items.length, delta);
@@ -84,23 +88,27 @@ export function SkillDisks({ items, children }: { items: Certificate[]; children
           onClick={event => {
             if (!event.detail || !drag.current.swiped) step(1);
           }}>
-          <span className={styles.back}><Shell file={items[(selected + 2) % items.length].file} /></span>
-          <span className={styles.middle}><Shell file={items[(selected + 1) % items.length].file} /></span>
-          <span className={styles.front} ref={front} aria-hidden="true">
-            <Shell file={current.file} />
-            <span className={styles.label}>
-              <span className={styles.band}>
-                <Mark /> <span>{number(selected + 1)} / {number(items.length)}</span>
+          {items.map(({ file, skill, level, date }, index) => {
+            const depth = (index - selected + items.length) % items.length;
+            const layer = [styles.front, styles.middle, styles.back][depth] ?? styles.hidden;
+            return (
+              <span key={file} className={layer} ref={depth === 0 ? front : null} aria-hidden="true">
+                <Shell file={file} />
+                <span className={styles.label}>
+                  <span className={styles.band}>
+                    <Mark /> <span>{number(index + 1)} / {number(items.length)}</span>
+                  </span>
+                  <strong>{skill}</strong>
+                  <span className={styles.level}>{level}</span>
+                  <span className={styles.expiry}>{t('validUntil')} {date}</span>
+                </span>
+                <svg className={styles.seal} viewBox="0 0 100 100" fill="none">
+                  <path fill="currentColor" d="M50 0l8 7 11-3 5 10 11 1 1 11 10 5-3 11 7 8-7 8 3 11-10 5-1 11-11 1-5 10-11-3-8 7-8-7-11 3-5-10-11-1-1-11-10-5 3-11-7-8 7-8-3-11 10-5 1-11 11-1 5-10 11 3Z" />
+                  <path stroke="var(--signal)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" d="M24 50q9 5 17 20 15-28 37-41" />
+                </svg>
               </span>
-              <strong>{current.skill}</strong>
-              <span className={styles.level}>{current.level}</span>
-              <span className={styles.expiry}>{t('validUntil')} {current.date}</span>
-            </span>
-            <svg className={styles.seal} viewBox="0 0 100 100" fill="none">
-              <path fill="currentColor" d="M50 0l8 7 11-3 5 10 11 1 1 11 10 5-3 11 7 8-7 8 3 11-10 5-1 11-11 1-5 10-11-3-8 7-8-7-11 3-5-10-11-1-1-11-10-5 3-11-7-8 7-8-3-11 10-5 1-11 11-1 5-10 11 3Z" />
-              <path stroke="var(--signal)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" d="M24 50q9 5 17 20 15-28 37-41" />
-            </svg>
-          </span>
+            );
+          })}
         </button>
         <span className="visually-hidden" aria-live="polite" aria-atomic="true">
           {current.skill}, {current.level}, {t('validUntil')} {current.date}.

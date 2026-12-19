@@ -319,6 +319,21 @@
   .handle:hover .seal { rotate: 90deg; }
 }
 .rig:active { cursor: grabbing; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .about { view-timeline-name: --badge; }
+    .rig {
+      animation: lower linear backwards;
+      animation-timeline: --badge;
+      animation-range: entry 0% entry 82%;
+    }
+    @keyframes lower {
+      from { translate: 10% -55%; }
+      72% { translate: -2% 3%; }
+      to { translate: 0 0; }
+    }
+  }
+}
 .contact:active { scale: .96; }
 @media (prefers-reduced-motion: no-preference) {
   .about[data-visible] .stroke path { animation: draw var(--dur-slow) var(--ease-scene) both; }
