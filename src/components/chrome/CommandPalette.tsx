@@ -36,7 +36,6 @@ export function CommandPalette({ title, label, telegram, email, projectCount }: 
   const copy = useTranslations();
   const sections = [
     ['work', t('work'), ['work', 'работы', 'проекты', 'portfolio', 'инженерные кейсы', 'engineering cases']],
-    ['brands', t('brands'), ['brands', 'бренды', 'Яндекс', 'Т-Банк']],
     ['approach', t('approach'), ['approach', 'подход', 'how', 'Engineering First', 'Codex', 'Claude Code']],
     ['about', t('about'), ['about', 'обо мне']],
     ['stack', t('stack'), ['стек', 'stack', 'react', 'typescript', 'node']],

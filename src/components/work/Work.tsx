@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import type { Project } from '@/lib/content-types';
 import { Nameplate } from '@/components/hero/Nameplate';
 import { WorkGallery } from './WorkGallery';
-import { Brands } from './Brands';
 import { projectPreview } from './project-preview';
 import styles from './Work.module.css';
 
@@ -24,7 +23,6 @@ export async function Work({ projects }: { projects: Project[] }) {
           projects={projects.map(project => projectPreview(project, t))}
         />
       </section>
-      <Brands />
     </>
   );
 }
