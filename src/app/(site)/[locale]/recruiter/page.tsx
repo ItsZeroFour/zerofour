@@ -10,10 +10,19 @@ import { projectPreview } from '@/components/work/project-preview';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getProjects, getSite } from '@/lib/content';
+import { metadataFor } from '@/lib/seo';
 import contacts from '@/lib/contacts.json';
 import styles from './Recruiter.module.css';
 
-export default async function RecruiterPage({ params }: { params: Promise<{ locale: string }> }) {
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  return metadataFor(await getSite(locale), locale, 'recruiter');
+}
+
+export default async function RecruiterPage({ params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);

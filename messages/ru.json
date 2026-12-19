@@ -1,4 +1,23 @@
 {
+  "seo": {
+    "title": "{name} · {role} | React и TypeScript",
+    "description": "Портфолио Даниила Андреева. Как я разработал сканер паспорта для браузера, ускорил загрузку кредитной заявки и настроил очередь генерации изображений.",
+    "recruiterTitle": "Резюме · {name}, {role}",
+    "recruiterDescription": "Опыт Даниила Андреева за 4 года работы в команде. React, TypeScript, Node.js, результаты трёх проектов, контакты и портфолио в PDF.",
+    "projects": {
+      "credit-applications": "Кредитные заявки и сканер паспорта в браузере",
+      "ai-image-platform": "Генерация изображений с ComfyUI и WebSocket",
+      "retail-promo-game": "Бэкенд промо-игры на Node.js для ритейла",
+      "state-education-site": "Сайт университета и версия для слабовидящих",
+      "avgust-promo": "Мини-игры для фильма «Август» в VK Mini Apps",
+      "kind-appliance-repair": "Kind Appliance Repair · интеграция с CRM",
+      "construction-sites": "Сайты строительных компаний на Next.js",
+      "dashboard": "Интерактивная карта мероприятий на React",
+      "dvordyor": "DVOR / DYOR · каталог авто и калькулятор",
+      "nordan": "Nordan · каталог одежды на JavaScript",
+      "jobmaster": "Jobmaster · подбор персонала и тарифы"
+    }
+  },
   "a11y": {
     "skip": "Перейти к содержанию",
     "home": "ZeroFour — на главную",

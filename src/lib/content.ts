@@ -25,8 +25,12 @@ export const getSite = cache(async (locale: Locale): Promise<SiteContent> => {
   }
   if (site.cta === 'Смотреть работы' || site.cta === 'See the work') site.cta = t('hero.cases');
   site.seoTitle = site.seoTitle?.replace(/Frontend(-разработчик| Developer)/, site.role);
-  if (/^(Фронтенд на React и Next.js для продуктов|React and Next.js frontends for products)/.test(site.seoDescription ?? '')) {
-    site.seoDescription = t('hero.leadDefault');
+  if (!site.seoTitle || site.seoTitle === `${site.name} — ${site.role} · ZeroFour`) {
+    site.seoTitle = t('seo.title', { name: site.name, role: site.role });
+  }
+  if (!site.seoDescription || site.seoDescription === t('hero.leadDefault') ||
+    /^(Фронтенд на React и Next.js для продуктов|React and Next.js frontends for products)/.test(site.seoDescription)) {
+    site.seoDescription = t('seo.description');
   }
   const profile = site.profile;
   if (profile) {

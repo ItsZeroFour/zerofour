@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from 'next';
+import type { Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -8,7 +8,6 @@ import { SiteHeader } from '@/components/chrome/SiteHeader';
 import { RevealObserver } from '@/components/motion/RevealObserver';
 import { Metrika } from '@/components/analytics/Metrika';
 import { getProjects, getSite } from '@/lib/content';
-import { metadataFor } from '@/lib/seo';
 import '../globals.css';
 
 type Props = {
@@ -20,15 +19,8 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) return {};
-  const site = await getSite(locale);
-  return metadataFor(site, locale);
-}
-
 export const viewport: Viewport = {
-  themeColor: '#f4f3ee',
+  themeColor: '#f5f5f1',
 };
 
 export default async function LocaleLayout({ children, params }: Props) {

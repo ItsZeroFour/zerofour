@@ -1,4 +1,23 @@
 {
+  "seo": {
+    "title": "{name} · {role} | React & TypeScript",
+    "description": "Daniil Andreev’s engineering portfolio. How I built a browser passport scanner, sped up a loan application page and added a live queue for AI image generation.",
+    "recruiterTitle": "{name} · {role} résumé",
+    "recruiterDescription": "Four years of frontend engineering experience with React, TypeScript and Node.js. See results from three projects, contact details and a PDF portfolio.",
+    "projects": {
+      "credit-applications": "Loan applications and in-browser passport scanning",
+      "ai-image-platform": "AI image generation with ComfyUI and WebSocket",
+      "retail-promo-game": "Node.js backend for a retail promo game",
+      "state-education-site": "University website and low-vision accessibility",
+      "avgust-promo": "August film campaign · Games for VK Mini Apps",
+      "kind-appliance-repair": "Kind Appliance Repair · CRM integration",
+      "construction-sites": "Next.js websites for construction companies",
+      "dashboard": "Interactive event map built with React",
+      "dvordyor": "DVOR / DYOR · Car catalog and savings calculator",
+      "nordan": "Nordan · Clothing catalog in vanilla JavaScript",
+      "jobmaster": "Jobmaster · Recruitment plans and pricing"
+    }
+  },
   "a11y": {
     "skip": "Skip to content",
     "home": "ZeroFour — home",

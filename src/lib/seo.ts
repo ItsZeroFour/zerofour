@@ -1,5 +1,6 @@
 import contacts from './contacts.json';
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
 import { asImageMedia, type Project, type SiteContent } from './content-types';
 
@@ -16,16 +17,32 @@ export function siteOrigin(): URL {
 
 export const absoluteUrl = (path: string) => new URL(path, siteOrigin()).href;
 
-export function metadataFor(site: SiteContent, locale: Locale, project?: Project): Metadata {
-  const path = project ? `/work/${encodeURIComponent(project.slug)}` : '';
-  const title = project ? `${project.title} · ${site.name}` : site.seoTitle || `${site.name} — ${site.role}`;
-  const description = project?.summary || site.seoDescription || site.lead;
-  const image = asImageMedia(project?.cover) || asImageMedia(site.ogImage);
+export function languageUrls(path: string) {
+  const ru = absoluteUrl(`/ru${path}`);
+  return { ru, en: absoluteUrl(`/en${path}`), 'x-default': ru };
+}
+
+export async function metadataFor(site: SiteContent, locale: Locale, page?: Project | 'recruiter'): Promise<Metadata> {
+  const t = await getTranslations({ locale });
+  const project = typeof page === 'object' ? page : undefined;
+  const path = project ? `/work/${encodeURIComponent(project.slug)}` : page === 'recruiter' ? '/recruiter' : '';
+  let title = site.seoTitle || `${site.name} · ${site.role}`;
+  let description = site.seoDescription || site.lead;
+  if (project) {
+    const key = `seo.projects.${project.slug}`;
+    const caption = `gallery.projects.${project.slug}.caption`;
+    title = `${t.has(key) ? t(key) : project.title} · ${site.name}`;
+    description = t.has(caption) ? t(caption) : project.summary;
+  } else if (page === 'recruiter') {
+    title = t('seo.recruiterTitle', { name: site.name, role: site.role });
+    description = t('seo.recruiterDescription');
+  }
+  const image = project ? null : asImageMedia(site.ogImage);
   const url = absoluteUrl(`/${locale}${path}`);
   const images = [{
-    url: absoluteUrl(image?.sizes?.og?.url || image?.url || `/images/og-${locale}.jpg`),
-    alt: image?.alt || (project ? project.title : `${site.name} — ${site.role}`),
-    ...(image ? {} : { width: 1200, height: 630 }),
+    url: absoluteUrl(image?.sizes?.og?.url || image?.url || `/${locale}${project ? path : ''}/og.png`),
+    alt: image?.alt || (project ? `${project.title} · ${site.name}` : `${site.name} · ${site.role}`),
+    ...(image ? {} : { width: 1200, height: 630, type: 'image/png' }),
   }];
   return {
     metadataBase: siteOrigin(),
@@ -35,32 +52,34 @@ export function metadataFor(site: SiteContent, locale: Locale, project?: Project
     authors: [{ name: site.name, url: absoluteUrl(`/${locale}#about`) }],
     alternates: {
       canonical: url,
-      languages: { ru: absoluteUrl(`/ru${path}`), en: absoluteUrl(`/en${path}`), 'x-default': absoluteUrl(`/ru${path}`) },
+      languages: languageUrls(path),
     },
     openGraph: {
       title,
       description,
       url,
       siteName: 'ZeroFour',
-      type: project ? 'article' : 'website',
+      ...(project ? { type: 'article', authors: [absoluteUrl(`/${locale}#about`)] } : { type: 'website' }),
       locale: locale === 'ru' ? 'ru_RU' : 'en_US',
       alternateLocale: locale === 'ru' ? 'en_US' : 'ru_RU',
       images,
     },
     twitter: { card: 'summary_large_image', title, description, images },
-    robots: { index: true, follow: true },
+    robots: { index: true, follow: true, 'max-image-preview': 'large' },
   };
 }
 
 export const safeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
-export function siteSchema(site: SiteContent, locale: Locale, projects: Project[]) {
+export function siteSchema(site: SiteContent, locale: Locale, projects: Pick<Project, 'slug' | 'title'>[]) {
   const portrait = asImageMedia(site.portrait);
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'ProfilePage',
+        name: site.seoTitle || site.name,
+        description: site.seoDescription || site.lead,
         url: absoluteUrl(`/${locale}`),
         inLanguage: locale,
         mainEntity: { '@id': absoluteUrl('/#person') },
@@ -83,7 +102,7 @@ export function siteSchema(site: SiteContent, locale: Locale, projects: Project[
         jobTitle: site.role,
         description: site.lead,
         url: absoluteUrl(`/${locale}#about`),
-        image: absoluteUrl(portrait?.url || '/images/portrait-front.png'),
+        image: absoluteUrl(portrait?.url || '/images/andreev.webp'),
         sameAs: [contacts.habr, site.github, site.linkedin, site.hh].filter(Boolean),
       },
       {
@@ -99,7 +118,6 @@ export function siteSchema(site: SiteContent, locale: Locale, projects: Project[
 }
 
 export function projectSchema(site: SiteContent, project: Project, locale: Locale) {
-  const cover = asImageMedia(project.cover);
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -111,6 +129,6 @@ export function projectSchema(site: SiteContent, project: Project, locale: Local
     inLanguage: locale,
     author: { '@type': 'Person', '@id': absoluteUrl('/#person'), name: site.name },
     isPartOf: { '@id': absoluteUrl('/#website') },
-    ...(cover ? { image: absoluteUrl(cover.url!) } : {}),
+    image: absoluteUrl(`/${locale}/work/${encodeURIComponent(project.slug)}/og.png`),
   };
 }
