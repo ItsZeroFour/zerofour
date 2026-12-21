@@ -34,8 +34,6 @@ export const getSite = cache(async (locale: Locale): Promise<SiteContent> => {
   }
   const profile = site.profile;
   if (profile) {
-    if (/^(Я frontend-разработчик из Москвы|I’m a frontend developer based in Moscow)/.test(profile.intro ?? '')) profile.intro = t('profile.intro');
-    if (/^(В студии был|Вместе с командой выбирал|I was one of two frontend developers).*(VPS|VPS servers)\.$/.test(profile.body ?? '')) profile.body = t('profile.body');
     if (/^(Больше всего люблю сложные задачи во фронтенде|I especially enjoy complex frontend problems)/.test(profile.focus ?? '')) profile.focus = t('profile.focusText');
     if (/^(С дизайнерами согласовывал|I worked through layouts)/.test(profile.team ?? '')) profile.team = t('profile.teamText');
     const job = profile.experience?.[0];

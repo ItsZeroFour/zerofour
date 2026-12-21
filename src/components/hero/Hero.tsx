@@ -18,14 +18,20 @@ export async function Hero({ site, projects }: { site: SiteContent; projects: Pr
       <CodePortrait><Signature /></CodePortrait>
       <ModeSwitch />
       <div className={styles.bio}>
-        <p className={styles.role}>
-          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-            {Array.from({ length: 6 }, (_, index) => (
-              <path key={index} d="M20 0V40" stroke="currentColor" strokeWidth="4.3" transform={`rotate(${index * 30} 20 20)`} />
-            ))}
-          </svg>
-          Frontend<br />Engineer
-        </p>
+        <div>
+          <p className={styles.role}>
+            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+              {Array.from({ length: 6 }, (_, index) => (
+                <path key={index} d="M20 0V40" stroke="currentColor" strokeWidth="4.3" transform={`rotate(${index * 30} 20 20)`} />
+              ))}
+            </svg>
+            Frontend<br />Engineer
+          </p>
+          <p className={styles.credentials}>
+            <span>{t('stack')}</span>
+            <span>{t('experience')}</span>
+          </p>
+        </div>
         <Resume site={site} />
       </div>
       <a className={styles.work} href={projects.length ? '#work' : '#contacts'}>

@@ -130,6 +130,12 @@ export default async function ProjectPage({ params }: Props) {
           {p.detail && <section className={styles.row}>
             <h2>{p.detail.heading}</h2><p>{p.detail.text}</p>
           </section>}
+          {p.migration && <section className={styles.row}>
+            <h2>{p.migration.heading}</h2>
+            <ol>
+              {p.migration.steps.map((step, i) => <li key={step}><span aria-hidden="true">{number(i + 1)}</span>{step}</li>)}
+            </ol>
+          </section>}
           {!!p.highlights?.length && <section className={styles.row}>
             <h2>{t('project.contribution')}</h2>
             <ol>

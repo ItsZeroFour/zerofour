@@ -12,6 +12,10 @@ export function caseCopy(project: Project, locale: Locale): Project {
   const copy = cases[slug as keyof typeof cases][locale];
   return {
     ...project,
+    year: 'year' in copy ? copy.year : project.year,
+    role: 'role' in copy ? copy.role : project.role,
+    metrics: 'metrics' in copy ? copy.metrics : project.metrics,
+    migration: 'migration' in copy ? copy.migration : undefined,
     summary: copy.summary,
     highlights: copy.highlights.map(text => ({ text })),
     challenge: null,

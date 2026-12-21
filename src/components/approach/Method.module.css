@@ -143,6 +143,7 @@
 }
 .dialog h3 { font-size: clamp(2rem,4vw,3rem); }
 .dialog p { font-size: clamp(1rem, 1.5vw, 1.15rem); }
+.dialog p + p { margin-top: var(--space-xs); }
 .dialog dl { margin-top: var(--space-m); }
 .dialog dl div { border-top: 1px solid; padding-block: .9em; }
 .dialog dt { font-size: 1rem; line-height: 1.25; }

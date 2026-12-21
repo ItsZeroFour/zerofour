@@ -80,7 +80,7 @@ export function Generation() {
       </div>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby="review-title">
         <h3 id="review-title">{t('review')}</h3>
-        <p>{t('reviewText')}</p>
+        {t.raw('reviewText').map((paragraph: string) => <p key={paragraph}>{paragraph}</p>)}
         <dl>
           <div><dt>{t('noFile')}</dt><dd>{t('queue')}</dd></div>
           <div><dt>{t('hasFile')}</dt><dd>{t('show')}</dd></div>

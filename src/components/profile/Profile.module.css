@@ -134,7 +134,7 @@
   grid-area: process;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
   width: min(100%, 32rem);
   margin-block: var(--space-s);
   padding: 4px;
@@ -147,7 +147,7 @@
 .slider {
   position: absolute;
   inset: 4px auto 4px 4px;
-  width: calc((100% - 8px) / 4);
+  width: calc((100% - 8px) / var(--steps));
   border-radius: inherit;
   background: white;
   transition: transform var(--dur-base) var(--ease-scene), background-color var(--dur-fast);
@@ -237,7 +237,7 @@
 .otherJobs { grid-area: more; }
 .otherJobs li { padding-block: var(--space-m); border-top: 1px solid; }
 
-@media (max-width: 25.99rem), (min-width: 48rem) and (max-width: 60rem) and (orientation: landscape) {
+@media (max-width: 29rem), (min-width: 48rem) and (max-width: 68rem) and (orientation: landscape) {
   .process button:not(:last-child) svg { display: none; }
   .process button { gap: .22em; }
 }

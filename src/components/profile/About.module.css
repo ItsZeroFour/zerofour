@@ -55,6 +55,18 @@
 .story { grid-area: story; display: grid; overflow-wrap: anywhere; }
 .story > div { grid-area: 1 / 1; }
 .story > [aria-hidden=true] { visibility: hidden; }
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-size: var(--step--1);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (hover: hover) {
+  .caseLink:hover { text-decoration-thickness: 2px; }
+}
+.caseLink:active { color: var(--blue); }
 .lead {
   font: 500 clamp(1.3rem, 5.95vw, 2.6rem)/1.08 var(--font-text);
   letter-spacing: -.05em;

@@ -16,7 +16,8 @@ type Props = {
   children: ReactNode;
 };
 
-const steps = ['team', 'code', 'release', 'play'] as const;
+const storySteps = ['team', 'code', 'release', 'growth'] as const;
+const steps = [...storySteps, 'play'] as const;
 
 export function Experience({ roles, team, resume, children }: Props) {
   const t = useTranslations('profile');
@@ -29,16 +30,17 @@ export function Experience({ roles, team, resume, children }: Props) {
   const [ready, setReady] = useState(false);
   const [job, ...otherJobs] = roles;
   const [role, company] = job?.title.split(' · ') ?? [];
-  const [overview, ...details] = job?.text?.trim().split(/(?<=\.)\s+/) ?? [];
-  const copy = [
-    [overview, team].filter(Boolean).join(' '),
-    t('process.codeText'),
-    details.join(' ') || t('experienceIntro'),
-  ];
+  const [overview] = job?.text?.trim().split(/(?<=\.)\s+/) ?? [];
+  const copy = {
+    team: [overview, team].filter(Boolean).join(' '),
+    code: t('process.codeText'),
+    release: t('process.releaseText'),
+    growth: t('process.growthText'),
+  };
   const next = (selected + 1) % steps.length;
   const stage = steps[selected];
   const playing = stage === 'play';
-  const nextStory = (selected + 1) % copy.length;
+  const nextStory = (selected + 1) % storySteps.length;
 
   useEffect(() => {
     const host = section.current!;
@@ -105,6 +107,7 @@ export function Experience({ roles, team, resume, children }: Props) {
         </div>
       )}
       <div className={styles.process} role="group" aria-label={t('process.group')}
+        style={{ '--steps': steps.length } as React.CSSProperties}
         onKeyDown={event => {
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
           event.preventDefault();
@@ -118,9 +121,10 @@ export function Experience({ roles, team, resume, children }: Props) {
             aria-controls="experience-story"
             onClick={() => step === 'play' && playing ? action.current?.click() : setSelected(index)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-              {index === 0 && <><circle cx="9" cy="8" r="4" /><path d="M2 21v-2a7 6 0 0 1 14 0v2m0-17a4 4 0 0 1 0 8m2 2q4 1 4 6v1" /></>}
-              {index === 1 && <path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" />}
-              {index === 2 && <path d="M7 14Q9 5 21 3q-1 12-11 14Zm2-5H5l-3 5h5m8 1v4l-5 3v-5m-4 0-3 4m12-11 2-2" />}
+              {step === 'team' && <><circle cx="9" cy="8" r="4" /><path d="M2 21v-2a7 6 0 0 1 14 0v2m0-17a4 4 0 0 1 0 8m2 2q4 1 4 6v1" /></>}
+              {step === 'code' && <path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" />}
+              {step === 'release' && <path d="M7 14Q9 5 21 3q-1 12-11 14Zm2-5H5l-3 5h5m8 1v4l-5 3v-5m-4 0-3 4m12-11 2-2" />}
+              {step === 'growth' && <path d="M3 19h6v-5h6V9h6V4" />}
               {step === 'play' && <path strokeLinecap="round" strokeLinejoin="round" d="M8 5h8q4 0 5 5l1 7q0 5-6-1H8q-6 6-6 1l1-7q1-5 5-5ZM6 10.5h5M8.5 8v5m6.5-2h.1m2.5-2h.1" />}
             </svg>
             {t(`process.${step}`)}
@@ -128,7 +132,7 @@ export function Experience({ roles, team, resume, children }: Props) {
         ))}
       </div>
       <div id="experience-story" className={styles.story} aria-live="polite" aria-atomic={!playing}>
-        {copy.map((text, index) => <p key={steps[index]} aria-hidden={selected !== index}>{text}</p>)}
+        {storySteps.map(step => <p key={step} aria-hidden={stage !== step}>{copy[step]}</p>)}
         {playing && !ready && <p aria-busy="true">{t('process.game.hint')}</p>}
         {playing && ready && <BugRun display={display} action={action} />}
       </div>

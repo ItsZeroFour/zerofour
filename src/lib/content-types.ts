@@ -60,6 +60,7 @@ export type Project = {
   role?: string | null;
   summary: string;
   detail?: { heading: string; text: string } | null;
+  migration?: { heading: string; steps: string[] };
   challenge?: string | null;
   decision?: string | null;
   outcome?: string | null;

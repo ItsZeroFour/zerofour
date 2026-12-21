@@ -11,8 +11,7 @@ import styles from './About.module.css';
 type Props = {
   name: string;
   city?: string | null;
-  intro: string;
-  body: string;
+  hasProjects: boolean;
   stackTitle: ReactNode;
   children: ReactNode;
 };
@@ -25,7 +24,7 @@ function swing(element: HTMLElement, degrees: number) {
   })), { duration: 1440 });
 }
 
-export function About({ name, city, intro, body, stackTitle, children }: Props) {
+export function About({ name, city, hasProjects, stackTitle, children }: Props) {
   const t = useTranslations('profile');
   const cover = useTranslations('portrait');
   const section = useRef<HTMLElement>(null);
@@ -150,8 +149,10 @@ export function About({ name, city, intro, body, stackTitle, children }: Props) 
       <div className={styles.story} id="profile-story" aria-live="polite" aria-atomic="true">
         <div aria-hidden={back}>
           <span className="visually-hidden">{name}</span>
-          <p className={styles.lead}>{intro}</p>
-          <p className={styles.body}>{body}</p>
+          <p className={styles.lead}>{t('intro')}</p>
+          <p className={styles.body}>{t('body')}</p>
+          <p className={styles.body}>{t('aboutTeam')}</p>
+          {hasProjects && <a className={styles.caseLink} href="#work">{t('technicalCases')}</a>}
         </div>
         <div aria-hidden={!back}>
           <dl className={styles.stack}>

@@ -40,7 +40,7 @@ function Rocket() {
   );
 }
 
-const scenes = { team: Team, code: Code, release: Rocket };
+const scenes = { team: Team, code: Code, release: Rocket, growth: Code };
 
 export function PixelScreen({ stage }: { stage: keyof typeof scenes }) {
   const Scene = scenes[stage];

@@ -9,7 +9,7 @@ export function projectPreview(project: Project, t: Awaited<ReturnType<typeof ge
   return {
     slug, nda,
     title: custom ? t(`${key}.title`) : title,
-    caption: custom ? t(`${key}.caption`) : highlights?.[0]?.text || summary,
+    caption: custom ? (t.has(`${key}.caption`) ? t(`${key}.caption`) : summary) : highlights?.[0]?.text || summary,
     poster: custom ? t(`${key}.poster`) : title,
     image: custom ? `/images/work/${slug}.webp` : media ? media.sizes?.card?.url || media.url : null,
   };

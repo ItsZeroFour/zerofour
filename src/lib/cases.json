@@ -1,23 +1,41 @@
 {
   "credit-applications": {
     "ru": {
+      "role": "Frontend, серверная интеграция, миграция инфраструктуры",
       "summary": "Чтобы заполнить заявку, достаточно навести камеру телефона на паспорт. Перед отправкой снимок можно переснять, а после распознавания исправить данные в форме.",
       "heading": "Как ускорил загрузку",
-      "detail": "Страницу замедляли тяжёлые изображения. Я перевёл их в WebP и включил отложенную загрузку (lazy loading) для картинок ниже первого экрана. Компоненты, которые нужны позже, подключил через динамический импорт. LCP измерял в Lighthouse до и после изменений. Вместо 3,7 секунды получилось 2,1.",
+      "detail": "Перевёл изображения в WebP и настроил отложенную загрузку картинок ниже первого экрана. Компоненты, которые нужны позже, подключил через динамический импорт. Оптимизировал код и загрузку шрифтов. По замерам в Lighthouse LCP сократился с 3,7 до 2,1 секунды.",
+      "migration": {
+        "heading": "Перенос в Яндекс Облако",
+        "steps": [
+          "Самостоятельно настроил новый сервер.",
+          "Средствами Linux перенёс данные между серверами. Перенос включал приложение, серверную часть и админку Strapi.",
+          "Направил домен на IP-адрес нового сервера."
+        ]
+      },
       "highlights": [
+        "Настроил автосъёмку, когда все четыре угла паспорта попадают в рамку. Снимок можно проверить и при необходимости сделать заново.",
         "Браузер обрезает видео под размер экрана. Я пересчитал координаты рамки для исходного кадра и вырезал нужную область через Canvas.",
-        "Написал API на Node.js, подключил распознавание через МТС RIM и вход через Mobile ID.",
-        "Перенёс сайт, сервер и админку Strapi с Бегета в Яндекс Облако."
+        "Написал API на Node.js, подключил вход через Mobile ID и заполнял поля заявки данными, которые распознавал МТС RIM."
       ]
     },
     "en": {
+      "role": "Frontend, server integration, infrastructure migration",
       "summary": "Applicants point their phone at a passport. The camera takes a photo once the document fits the guide. They can retake it and check the form after recognition.",
       "heading": "Page load time",
-      "detail": "Large images slowed the page down. I converted all site images to WebP, enabled lazy loading below the fold and used dynamic imports for components needed later. I measured LCP in Lighthouse before and after the changes. It dropped from 3.7 to 2.1 seconds.",
+      "detail": "I converted images to WebP, enabled lazy loading below the fold and added dynamic imports for components needed later. I also optimized the code and font loading. In Lighthouse, LCP dropped from 3.7 to 2.1 seconds.",
+      "migration": {
+        "heading": "Moving to Yandex Cloud",
+        "steps": [
+          "I set up the Yandex Cloud server myself.",
+          "I used Linux tools to transfer data between servers. The move covered the app, backend and Strapi admin panel.",
+          "I pointed the domain to the new server’s IP address."
+        ]
+      },
       "highlights": [
+        "I made the camera capture the passport once all four corners fit inside the guide. Users could review the photo and retake it.",
         "I accounted for browser cropping by mapping the guide back to the original video frame and extracting that region with Canvas.",
-        "I built a Node.js API, integrated MTS RIM for recognition and added Mobile ID sign-in.",
-        "I moved the site, backend and Strapi admin panel from Beget to Yandex Cloud."
+        "I built a Node.js API, added Mobile ID sign-in and used passport data recognized by MTS RIM to prefill the application."
       ]
     }
   },
@@ -45,45 +63,63 @@
   },
   "retail-promo-game": {
     "ru": {
+      "metrics": [{ "value": "40 000", "label": "регистраций" }],
       "summary": "Покупатели открывали игру внутри приложения магазина. Важно было сохранить вход в аккаунт и прогресс игрока. Заказчику каждый день требовался отчёт об игре.",
       "heading": "Как избежать повторной выдачи приза",
       "detail": "Игрок может закрыть приложение, не успев скопировать промокод. Я сохранял выигрыш в профиле. При повторном запросе сервер проверял, какой код уже получил игрок.",
       "highlights": [
         "Настроил вход из WebView. Сервер проверяет параметры запуска и передаёт JWT в HttpOnly cookie.",
         "На сервере задал порядок списания попыток. Сначала игрок тратит обычные попытки, потом бонусные.",
-        "Для ежедневного отчёта я агрегировал данные в MongoDB и отправлял их заказчику через ActiveMQ по протоколу STOMP."
+        "Для ежедневного отчёта я агрегировал данные в MongoDB и отправлял их заказчику через ActiveMQ по протоколу STOMP.",
+        "После запуска поддерживал серверную часть и разбирал сбои в продакшене."
       ]
     },
     "en": {
+      "metrics": [{ "value": "40,000", "label": "registrations" }],
       "summary": "Shoppers opened the game inside the retailer’s app. We needed to recognise signed-in players, keep their progress and send daily reports to the retailer.",
       "heading": "Preventing duplicate prizes",
       "detail": "Players could close the app immediately after winning. I stored the level result and prize in the player profile. The server checked previous awards before issuing a code.",
       "highlights": [
         "I added WebView sign-in. The server validates launch parameters and sets a JWT in an HttpOnly cookie.",
         "I implemented server-side attempt tracking. Bonus attempts are only spent once regular attempts run out.",
-        "I aggregated data in MongoDB and scheduled daily exports via ActiveMQ over STOMP."
+        "I aggregated data in MongoDB and scheduled daily exports via ActiveMQ over STOMP.",
+        "I maintained the backend and investigated production incidents after launch."
       ]
     }
   },
   "state-education-site": {
     "ru": {
-      "summary": "Вместе с командой мы выбрали Feature-Sliced Design. Я работал над формами для абитуриентов и редактором, в котором сотрудники университета обновляют страницы.",
+      "year": "2025",
+      "summary": "Разработал редактор страниц с предпросмотром через iframe и историей изменений в Redux. Участвовал в переносе портала с PHP на Next.js.",
       "heading": "Как устроен предпросмотр",
-      "detail": "Историю правок я храню в Redux, а в iframe передаю только текущую версию страницы. После перезагрузки iframe нужно дождаться события load и заново отправить содержимое.",
+      "detail": "Историю правок хранил в Redux. В iframe передавал текущую версию страницы. После перезагрузки ждал событие load и отправлял содержимое заново.",
       "highlights": [
+        "Спроектировал архитектуру по Feature-Sliced Design вместе с коллегой.",
+        "Переносил функциональность портала с PHP на Next.js.",
+        "Самостоятельно настроил Redux Toolkit.",
+        "Разработал главную страницу и разделы для абитуриентов.",
+        "Подключил административную панель к порталу.",
+        "Проверял поля форм до отправки и показывал ошибки, если сервер отклонял заявку.",
         "Добавил отмену и повтор правок через redux-undo.",
-        "В формах для абитуриентов проверял поля до отправки и показывал ошибки, если сервер отклонял заявку.",
-        "Написал тесты на Jest и React Testing Library. Сценарии в браузере проверял в Playwright."
+        "Писал компонентные тесты на Jest и React Testing Library. Сценарии в браузере проверял в Playwright.",
+        "Разработал версию сайта для слабовидящих."
       ]
     },
     "en": {
-      "summary": "Our team chose Feature-Sliced Design. I worked on application forms for prospective students and the page editor that university staff use to update the site.",
+      "year": "2025",
+      "summary": "I built a page editor with an iframe preview and edit history in Redux. I helped migrate the portal from PHP to Next.js.",
       "heading": "Keeping the preview in sync",
       "detail": "I kept edit history in Redux and sent only the current page to the preview iframe. Each time the iframe reloads, the editor has to wait for it to finish loading and resend the content.",
       "highlights": [
+        "I designed the architecture with a colleague using Feature-Sliced Design.",
+        "I migrated portal features from PHP to Next.js.",
+        "I set up Redux Toolkit independently.",
+        "I built the home page and sections for applicants.",
+        "I integrated the admin panel with the portal.",
+        "I validated form fields before submission and showed errors from the API.",
         "I integrated redux-undo so editors can undo and redo changes.",
-        "I added field validation and surfaced server errors in applicant forms.",
-        "I tested components with Jest and React Testing Library and browser flows with Playwright."
+        "I tested components with Jest and React Testing Library and browser flows with Playwright.",
+        "I built a version of the site for users with low vision."
       ]
     }
   },

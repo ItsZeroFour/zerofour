@@ -4,7 +4,7 @@ import { asMedia, type SiteContent } from '@/lib/content';
 import { About } from './About';
 import { Experience } from './Experience';
 
-export async function Profile({ site }: { site: SiteContent }) {
+export async function Profile({ site, hasProjects }: { site: SiteContent; hasProjects: boolean }) {
   const t = await getTranslations('profile');
   const locale = await getLocale();
   const p = site.profile;
@@ -15,8 +15,7 @@ export async function Profile({ site }: { site: SiteContent }) {
       <About
         name={p?.title || site.name}
         city={site.city}
-        intro={p?.intro || t('intro')}
-        body={p?.body || t('body')}
+        hasProjects={hasProjects}
         stackTitle={<Nameplate word={t('stack')} />}
       >
         <Nameplate word={first} />

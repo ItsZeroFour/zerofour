@@ -15,6 +15,7 @@ import contacts from '@/lib/contacts.json';
 import styles from './Recruiter.module.css';
 
 type Props = { params: Promise<{ locale: string }> };
+const priorityProjects = ['credit-applications', 'state-education-site', 'ai-image-platform'];
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -27,7 +28,7 @@ export default async function RecruiterPage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const [site, projects, t] = await Promise.all([getSite(locale), getProjects(locale), getTranslations()]);
-  const selected = projects.filter(({ slug }) => t.has(`recruiter.${slug}.metric`));
+  const selected = priorityProjects.flatMap(slug => projects.filter(project => project.slug === slug));
   const jobs = site.profile?.experience ?? [];
 
   return (
@@ -41,8 +42,7 @@ export default async function RecruiterPage({ params }: Props) {
           <Identity site={site} />
           <div className={styles.byline}>
             <strong>{site.role}</strong>
-            <span>{site.city}</span>
-            <span>{t('recruiter.language')}</span>
+            <span>{t('recruiter.location')}</span>
           </div>
           <ModeSwitch compact />
           <div className={styles.files}>
@@ -61,8 +61,9 @@ export default async function RecruiterPage({ params }: Props) {
                 <h3>{title.replace(`${site.role} · `, '')}</h3>
                 <span>{period}</span>
               </div>
-            )) : <p>{t('profile.intro')}</p>}
+            )) : null}
             <p><strong>{t('recruiter.tenure')}</strong> {t('recruiter.team')}</p>
+            <Link href="/#recommendations" className={styles.all}>{t('recruiter.reference')}</Link>
           </section>
 
           <section className={styles.projects} id="work">
@@ -74,7 +75,7 @@ export default async function RecruiterPage({ params }: Props) {
                 return (
                   <li key={slug}>
                     <Link href={`/work/${slug}`} className={styles.case}>
-                      <div className={styles.figure}>
+                      <div className={styles.figure} data-compact={slug !== 'ai-image-platform' || undefined}>
                         <strong>{t(`${key}.metric`)}</strong>
                         {t(`${key}.label`)}
                       </div>

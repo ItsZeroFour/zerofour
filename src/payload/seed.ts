@@ -104,8 +104,6 @@ const PROJECTS: ProjectSeed[] = [
     },
     metrics: [
       { value: { ru: '40 000', en: '40,000' }, label: { ru: 'регистраций', en: 'sign-ups' } },
-      { value: { ru: '+37%', en: '+37%' }, label: { ru: 'средний чек за год', en: 'average basket, year on year' } },
-      { value: { ru: '+28%', en: '+28%' }, label: { ru: 'MAU за год', en: 'MAU, year on year' } },
     ],
   },
   {

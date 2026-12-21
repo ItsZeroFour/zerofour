@@ -126,6 +126,13 @@
   font: 600 clamp(2.2rem, 3.6vw, 5rem)/.93 var(--font-text);
   letter-spacing: -.066em;
 }
+.credentials {
+  display: grid;
+  gap: var(--space-3xs);
+  margin-top: var(--space-2xs);
+  font-size: var(--step--1);
+  line-height: 1.25;
+}
 .role svg {
   margin-bottom: var(--space-s);
   width: 1em;
@@ -206,8 +213,11 @@
   .ink { bottom: 18%; }
   .hero .toggle { bottom: var(--space-m); left: var(--edge); translate: none; }
 }
+@media (width > 42rem) and (aspect-ratio < 6/5) {
+  .cutout { left: 52%; }
+}
 @media (max-width: 42rem) {
-  .cutout { width: min(158cqw, calc(90cqh - 27cqw)); }
+  .cutout { width: calc(min(158cqw, 90cqh - 27cqw) - var(--space-xl)); }
   .role { font-size: clamp(1.25rem, 5.9vw, 2.25rem); }
   .role svg { display: none; }
   .resume { font-size: .88rem; }

@@ -3,15 +3,15 @@
     "title": "{name} · {role} | React & TypeScript",
     "description": "Daniil Andreev’s engineering portfolio. How I built a browser passport scanner, sped up a loan application page and added a live queue for AI image generation.",
     "recruiterTitle": "{name} · {role} résumé",
-    "recruiterDescription": "Four years of frontend engineering experience with React, TypeScript and Node.js. See results from three projects, contact details and a PDF portfolio.",
+    "recruiterDescription": "Daniil Andreev has four years and four months of commercial development experience. React, TypeScript, Next.js, three projects, contact details and a PDF portfolio.",
     "projects": {
-      "credit-applications": "Loan applications and in-browser passport scanning",
-      "ai-image-platform": "AI image generation with ComfyUI and WebSocket",
-      "retail-promo-game": "Node.js backend for a retail promo game",
-      "state-education-site": "University website and low-vision accessibility",
-      "avgust-promo": "August film campaign · Games for VK Mini Apps",
+      "credit-applications": "Loan application service with in-browser passport scanning",
+      "ai-image-platform": "Image generation platform with ComfyUI and WebSocket",
+      "retail-promo-game": "Retail gaming service built with Node.js",
+      "state-education-site": "Education portal with a page editor",
+      "avgust-promo": "August film promo platform · Games for VK Mini Apps",
       "kind-appliance-repair": "Kind Appliance Repair · CRM integration",
-      "construction-sites": "Next.js websites for construction companies",
+      "construction-sites": "Corporate websites built with Next.js",
       "dashboard": "Interactive event map built with React",
       "dvordyor": "DVOR / DYOR · Car catalog and savings calculator",
       "nordan": "Nordan · Clothing catalog in vanilla JavaScript",
@@ -109,7 +109,11 @@
     "early": "Two seconds saved",
     "earlyText": "The file was ready after one second, so I showed the image right away. The countdown only estimates the wait.",
     "review": "How I review code",
-    "reviewText": "I use Codex to trace which code opens the result and Claude Code to draft tests. I read the diff and check both possible orders of events.",
+    "reviewText": [
+      "I start by checking what makes the interface open the result. I test both orders of events: a response before the timer ends and a response after it ends. I also test server errors separately.",
+      "For each scenario, I decide what the user should see. I check that the result page stays closed until the data arrives.",
+      "I use Codex and Claude Code to navigate the codebase, spot possible bugs and prepare tests. I verify the suggested changes myself."
+    ],
     "noFile": "Time runs out before the filename arrives",
     "queue": "Stay in the queue",
     "hasFile": "The filename arrives before time runs out",
@@ -137,6 +141,7 @@
       "team": "Team",
       "code": "Code",
       "release": "Release",
+      "growth": "Growth",
       "play": "Play",
       "game": {
         "hint": "Press Space or tap the computer screen to jump over a bug.",
@@ -147,7 +152,9 @@
         "score": "Score",
         "best": "Best"
       },
-      "codeText": "Our team chose Feature-Sliced Design for a university website. I built and tested the application forms and developed a low-vision version to meet GOST requirements.",
+      "codeText": "A colleague and I designed the architecture for a Next.js education portal. I set up Redux Toolkit, built forms for applicants and integrated the admin panel. I tested the interfaces with Jest, React Testing Library and Playwright.",
+      "releaseText": "I reviewed code and agreed on API changes with backend engineers. Before release, the client tested the app on a staging domain. After launch, I investigated user reports and fixed production bugs.",
+      "growthText": "I started by building interfaces and interactive features in React. Over time, I took ownership of application modules, third-party integrations and backend development. I migrated one project to Yandex Cloud on my own.",
       "download": "Download résumé",
       "skills": "Skills"
     },
@@ -155,14 +162,15 @@
     "flip": "View tech stack",
     "back": "Flip back",
     "title": "Daniil Andreev",
-    "intro": "I’m a frontend engineer based in Moscow. I worked at New Narrative from July 2022 to October 2026.",
-    "body": "I write TypeScript and build interfaces with React. I also work with Node.js. For a game in a retail app I handled sign-in, tracked attempts and issued prizes.",
+    "intro": "I’m a frontend developer based in Moscow with over four years of commercial experience. I work with React, TypeScript and Next.js.",
+    "body": "I worked on a loan application service with in-browser passport scanning, an education portal with a page editor and an image generation platform with a job queue.",
+    "aboutTeam": "At New Narrative, I worked on a team of five to eight. We designed application architecture, reviewed code and supported projects after launch. I also wrote Node.js backends and moved infrastructure to Yandex Cloud on individual projects.",
+    "technicalCases": "Read the engineering case studies",
     "focusText": "How do you capture exactly the part of a passport someone sees inside the camera guide?",
     "teamLabel": "Working with the team",
     "teamText": "I worked with designers on the steps in the application flow. The backend developers and I agreed on data formats and how the API would report errors.",
     "resume": "View résumé",
     "experienceLabel": "Experience",
-    "experienceIntro": "We reviewed each other’s pull requests. The client tested changes on staging before release. After launch I investigated user reports and fixed bugs.",
     "stack": "Stack",
     "stackLabel": "Tech stack",
     "layers": [
@@ -208,28 +216,31 @@
     "regular": "Standard",
     "compact": "For recruiters",
     "cases": "Cases",
-    "language": "English B2",
+    "location": "Moscow · UTC+3 · Remote within Russia · English B2",
     "experience": "Experience",
-    "tenure": "4 years, 60+ projects.",
-    "team": "One of two frontend engineers on a team of 5–8. I agreed on API contracts with backend engineers, reviewed code and fixed production issues.",
+    "tenure": "4 years and 4 months of commercial development.",
+    "team": "I worked on a loan application service, an education portal and an image generation platform. I helped design application architecture, reviewed code and supported apps after launch.",
+    "reference": "Request a reference from the technical director",
     "results": "Projects and results",
     "credit-applications": {
-      "metric": "2.1 s",
+      "metric": "3.7 to 2.1 s",
       "label": "LCP in Lighthouse",
-      "text": "I built a browser-based passport scanner and cut LCP from 3.7 to 2.1 seconds with WebP and lazy loading."
+      "text": "I built in-browser passport scanning and automatic form filling for loan applications. I also improved page load performance."
     },
     "ai-image-platform": {
       "metric": "10,000+",
       "label": "users",
-      "text": "I built the queue interface. A teammate and I set up live status updates over WebSocket."
+      "text": "I built the queue interface and integrated ComfyUI on the server. A colleague and I set up status updates over WebSocket."
     },
-    "retail-promo-game": {
-      "metric": "40,000",
-      "label": "sign-ups",
-      "text": "I built the game backend in Node.js and prevented duplicate prize claims on repeated requests."
+    "state-education-site": {
+      "metric": "Next.js + FSD",
+      "label": "portal architecture",
+      "text": "I migrated features from PHP to Next.js. A colleague and I designed the architecture. I set up Redux Toolkit, integrated the admin panel and wrote component and end-to-end tests."
     }
   },
   "portrait": {
+    "stack": "React · TypeScript · Next.js",
+    "experience": "4+ years of commercial experience",
     "codePortrait": "Show portrait in code",
     "loan": "Loan applications",
     "shortMetric": "LCP · Loans",
@@ -279,27 +290,26 @@
     "select": "Select {title}",
     "projects": {
       "credit-applications": {
-        "title": "Loan applications",
+        "title": "Loan application service",
         "poster": "Fintech",
         "caption": "I designed a browser-based passport scanner and cut LCP on the application page from 3.7 to 2.1 seconds."
       },
       "ai-image-platform": {
-        "title": "AI image generation",
+        "title": "Image generation platform",
         "poster": "Imagine",
         "caption": "I integrated ComfyUI on the server and built the queue UI. A teammate and I implemented status updates over WebSocket."
       },
       "retail-promo-game": {
-        "title": "Retail promo game",
+        "title": "Retail gaming service",
         "poster": "Promo game",
         "caption": "I built the Node.js backend for a game with 40,000 registrations and handled incidents and updates after launch."
       },
       "state-education-site": {
-        "title": "University website",
-        "poster": "University",
-        "caption": "I helped the team choose the architecture and built the GOST-compliant low-vision version of the site myself."
+        "title": "Education portal",
+        "poster": "University"
       },
       "avgust-promo": {
-        "title": "August film campaign",
+        "title": "August film promo platform",
         "poster": "August",
         "caption": "I built three mini-games for the web and VK Mini App. Over 100,000 people took part in the campaign."
       },
@@ -309,12 +319,12 @@
         "caption": "I added lead source tracking to repair requests and verified that a test booking reached the CRM."
       },
       "construction-sites": {
-        "title": "Construction websites",
+        "title": "Corporate websites built with Next.js",
         "poster": "Construction",
         "caption": "I launched two Next.js sites with server rendering, enquiry forms and analytics."
       },
       "dashboard": {
-        "title": "Event map",
+        "title": "Interactive event map",
         "poster": "Events",
         "caption": "I built an event map in React with filters by event type and sorting by date."
       },
