@@ -36,7 +36,7 @@ export default async function HomePage({ params }: Props) {
       <Hero site={site} projects={projects} />
       <Work projects={projects} />
       <Approach projects={projects} />
-      <Profile site={site} hasProjects={projects.length > 0} />
+      <Profile site={site} projects={projects} />
       <VerifiedSkills />
       <Recommendations site={site} />
       <FAQ site={site} projects={projects} />
